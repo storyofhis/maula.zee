@@ -35,7 +35,7 @@ const projects: Project[] = [
   // },
   {
     name: "CapyRun",
-    description: "Endless runner iOS game built for the Project. Features procedurally generated levels and Game Center integration.",
+    description: "Endless runner iOS game built for the Research Challenge. Features procedurally generated levels and Game Center integration.",
     year: "2026",
     // status: "Archived",
     tags: ["Swift", "SpriteKit", "Game Center"],
@@ -45,7 +45,7 @@ const projects: Project[] = [
   },
   {
     name: "Presently",
-    description: "A reminder app that nudges you through daily activities, built for the Project. Notification copy is generated per activity and tone with Apple's on-device Foundation Model.",
+    description: "A reminder app that nudges you through daily activities. Notification copy is generated per activity and tone with Apple's on-device Foundation Model.",
     year: "2026",
     // status: "Archived",
     tags: ["SwiftUI", "Swift", "Apple Foundation Model"],
