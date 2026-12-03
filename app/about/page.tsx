@@ -105,14 +105,13 @@ export default function AboutPage() {
           </div>
           <GlassCard className="lg:col-span-8 p-8 md:p-10">
             <p className="relative text-body-lg text-ink-secondary dark:text-ink-tertiary leading-relaxed">
-              Software engineer with 4+ years of experience building event-driven payment systems
-              and backend services in Go (Golang) and TypeScript, currently a Product Engineer
-              building native iOS apps since March 2026. Strong in distributed architecture,
-              scale-out, and caching, with gRPC and NATS for service communication and Swift for
-              client apps. Co-built Moobby, an AI commuting iOS app, and shipped it to the App
-              Store, reaching 131 first-time downloads and a 23.6% average conversion rate, and I
-              can bring the same end-to-end ownership from launch to iteration to your product
-              team.
+              Software engineer with 4+ years of experience across frontend, backend, and native
+              iOS development, currently a Product Engineer building native iOS apps since March
+              2026. Spent over a year building event-driven payment gateways and microservices in
+              Go (Golang), with strengths in distributed architecture, scale-out, and caching.
+              Co-built Moobby, an AI commuting iOS app, and shipped it to the App Store, reaching
+              131 first-time downloads and a 23.6% average conversion rate, and I can bring the
+              same end-to-end ownership from launch to iteration to your product team.
             </p>
           </GlassCard>
         </section>
