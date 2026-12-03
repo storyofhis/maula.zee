@@ -99,7 +99,7 @@ export default function AboutPage() {
         {/* Summary */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 mb-16 md:mb-32">
           <div className="lg:col-span-4">
-            <p className="lg:sticky lg:top-28 font-mono text-label uppercase tracking-widest text-ink-secondary dark:text-ink-tertiary">
+            <p className="lg:sticky lg:top-28 font-mono text-mono-md font-medium uppercase tracking-widest text-ink-primary dark:text-ink-inverse">
               Summary
             </p>
           </div>
@@ -173,7 +173,7 @@ export default function AboutPage() {
         <section>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16">
             <div className="lg:col-span-4">
-              <p className="font-mono text-label uppercase tracking-widest text-ink-secondary dark:text-ink-tertiary">
+              <p className="font-mono text-mono-md font-medium uppercase tracking-widest text-ink-primary dark:text-ink-inverse">
                 Contact
               </p>
             </div>

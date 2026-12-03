@@ -36,7 +36,7 @@ export default function AboutExperience({ experiences, educations }: Props) {
         <div className="lg:col-span-4">
           {/* Sticks while the cards scroll past; the rocket spins with scroll progress. */}
           <div className="lg:sticky lg:top-28">
-            <p className="font-mono text-label uppercase tracking-widest text-ink-secondary dark:text-ink-tertiary">
+            <p className="font-mono text-mono-md font-medium uppercase tracking-widest text-ink-primary dark:text-ink-inverse">
               Professional Experience
             </p>
             <RocketSticker className="hidden lg:block size-64 mt-6 -ml-6" />
@@ -92,7 +92,7 @@ export default function AboutExperience({ experiences, educations }: Props) {
       {/* Education */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 mb-16 md:mb-32">
         <div className="lg:col-span-4">
-          <p className="font-mono text-label uppercase tracking-widest text-ink-secondary dark:text-ink-tertiary">
+          <p className="font-mono text-mono-md font-medium uppercase tracking-widest text-ink-primary dark:text-ink-inverse">
             Education
           </p>
         </div>
