@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { Camera } from "lucide-react";
 import { GlassCard } from "@/components/atoms/glass-card";
-import { script } from "@/lib/fonts";
 
 const CORNERS = [
   "top-2.5 left-2.5 border-t border-l",
@@ -31,7 +30,7 @@ export function PhotoFrame({ src, alt = "Portrait of Zee" }: { src?: string; alt
           ))}
         </div>
         {/* Signature, like ink on the polaroid strip. */}
-        <p className={`${script.className} relative mt-1 pl-2 -rotate-3 text-[40px] leading-none text-ink-primary/85 dark:text-ink-inverse/85`}>
+        <p className="font-display italic font-semibold relative mt-1 pl-2 -rotate-3 text-[32px] leading-none text-ink-primary/85 dark:text-ink-inverse/85">
           Zee
         </p>
       </GlassCard>

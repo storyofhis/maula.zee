@@ -3,14 +3,13 @@
 import { motion } from "framer-motion";
 import { GlassCard } from "@/components/atoms/glass-card";
 import { DollarMark } from "@/components/about/dollar-mark";
-import { script } from "@/lib/fonts";
 
 const statements: string[] = [
   "I'd rather try something and be wrong than theorize about it and be right too late. Trial and error is how I actually learn: ship the small version, see what breaks, fix the real thing instead of the imagined one.",
   "I don't give up when the first direction turns out wrong. I back up, try the next one, and keep going until something actually holds. Getting stuck isn't the problem; stopping is.",
 ];
 
-// Extruded handwriting (stacked 1px shadows) on the first card's top edge, written in when first seen.
+// Handwritten-note label on the first card's top edge, written in when first seen.
 function ValuesLabel() {
   return (
     <div className="absolute -top-11 left-4 z-10 -rotate-3">
@@ -21,7 +20,7 @@ function ValuesLabel() {
         whileInView={{ clipPath: "inset(-30% -10% -40% -10%)" }}
         viewport={{ once: true }}
         transition={{ duration: 1.4, ease: "easeInOut" }}
-        className={`${script.className} text-[52px] leading-none text-[#6E6EE8] dark:text-[#A9AAFF] [text-shadow:0_1px_0_#5252C8,1px_2px_0_#4646B4,2px_3px_0_#3B3BA0,3px_4px_0_#31318A,4px_5px_0_#282874,6px_10px_14px_rgb(30_30_90/0.35)] dark:[text-shadow:0_1px_0_#8586F0,1px_2px_0_#6E6EDC,2px_3px_0_#5A5AC4,3px_4px_0_#4848A8,4px_5px_0_#37378A,6px_10px_16px_rgb(0_0_0/0.6)]`}
+        className="font-display italic font-semibold text-[36px] leading-none text-[#6E6EE8] dark:text-[#A9AAFF] [text-shadow:2px_3px_6px_rgb(82_82_200/0.35)] dark:[text-shadow:2px_3px_8px_rgb(0_0_0/0.5)]"
       >
         my values
       </motion.p>
