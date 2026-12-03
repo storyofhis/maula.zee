@@ -103,8 +103,8 @@ export default function AboutPage() {
               Summary
             </p>
           </div>
-          <div className="lg:col-span-8">
-            <p className="text-body-lg text-ink-secondary dark:text-ink-tertiary leading-relaxed">
+          <GlassCard className="lg:col-span-8 p-8 md:p-10">
+            <p className="relative text-body-lg text-ink-secondary dark:text-ink-tertiary leading-relaxed">
               I&apos;m Maula Izza Azizi (Zee), an iOS Product Engineer with 4 years of experience
               across frontend, backend, and payment systems. I work best with Swift and SwiftUI
               for product engineering, Go for backend systems, and I&apos;m increasingly focused
@@ -112,7 +112,7 @@ export default function AboutPage() {
               gateway and migrated its core services from PHP to Go — the same rigor I now bring
               to building iOS products end to end.
             </p>
-          </div>
+          </GlassCard>
         </section>
 
         <AboutValues />
