@@ -24,10 +24,11 @@ export default function AboutHero() {
         </h1>
 
         <p className="text-body-lg text-ink-secondary dark:text-ink-tertiary max-w-[560px] leading-relaxed mb-4">
-          I&apos;m Maula Izza Azizi — most people just call me Zee. Four years into building
-          software, with a Computer Science degree from Institut Teknologi Sepuluh Nopember (ITS)
-          along the way. I started on backend systems and payment infrastructure, and these days
-          I&apos;m at Apple Developer Academy @ BINUS, building iOS products end to end.
+          I&apos;m Maula Izza Azizi — most people just call me Zee. 4 years in software, starting
+          as a programmer across frontend and backend, with a Computer Science degree from
+          Institut Teknologi Sepuluh Nopember (ITS) along the way. These days I build iOS products
+          at Apple Developer Academy @ BINUS, and I&apos;m increasingly drawn to AI, LLMs, and
+          agentic systems.
         </p>
 
         <p className="text-body-lg text-ink-secondary dark:text-ink-tertiary max-w-[560px] leading-relaxed">
