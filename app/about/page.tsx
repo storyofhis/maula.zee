@@ -96,26 +96,24 @@ export default function AboutPage() {
       <main className="max-w-[1120px] mx-auto px-6 pt-16 pb-32">
         <AboutHero />
 
-        {/* Biography */}
-        {/* <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 mb-16 md:mb-32">
+        {/* Summary */}
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 mb-16 md:mb-32">
           <div className="lg:col-span-4">
-            <p className="font-mono text-label uppercase tracking-widest text-ink-secondary dark:text-ink-tertiary">
-              Biography
+            <p className="lg:sticky lg:top-28 font-mono text-label uppercase tracking-widest text-ink-secondary dark:text-ink-tertiary">
+              Summary
             </p>
           </div>
-          <div className="lg:col-span-8 space-y-6">
+          <div className="lg:col-span-8">
             <p className="text-body-lg text-ink-secondary dark:text-ink-tertiary leading-relaxed">
-              I'm a software engineer with a deep-rooted passion for building scalable, high-performance systems.
-              My journey began with a fascination for crafting seamless user interfaces, which eventually led me
-              into robust backend architectures and payment systems.
-            </p>
-            <p className="text-body-lg text-ink-secondary dark:text-ink-tertiary leading-relaxed">
-              I believe software is more than code: it's a medium for solving real-world problems with elegance
-              and precision. Whether optimizing a database query or refining a micro-interaction, I strive for
-              excellence in every detail.
+              I&apos;m Maula Izza Azizi (Zee), an iOS Product Engineer with 4 years of experience
+              across frontend, backend, and payment systems. I work best with Swift and SwiftUI
+              for product engineering, Go for backend systems, and I&apos;m increasingly focused
+              on AI, LLMs, and agentic systems. At Bayarind, I shipped a SNAP-standard payment
+              gateway and migrated its core services from PHP to Go — the same rigor I now bring
+              to building iOS products end to end.
             </p>
           </div>
-        </section> */}
+        </section>
 
         <AboutValues />
 

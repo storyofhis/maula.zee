@@ -23,15 +23,6 @@ export default function AboutHero() {
           meets minimalist aesthetics.
         </h1>
 
-        <p className="text-body-lg text-ink-secondary dark:text-ink-tertiary max-w-[560px] leading-relaxed mb-4">
-          I&apos;m Maula Izza Azizi (Zee), an iOS Product Engineer with 4 years of experience
-          across frontend, backend, and payment systems. I work best with Swift and SwiftUI for
-          product engineering, Go for backend systems, and I&apos;m increasingly focused on AI,
-          LLMs, and agentic systems. At Bayarind, I shipped a SNAP-standard payment gateway and
-          migrated its core services from PHP to Go — the same rigor I now bring to building iOS
-          products end to end.
-        </p>
-
         <p className="text-body-lg text-ink-secondary dark:text-ink-tertiary max-w-[560px] leading-relaxed">
           I believe the best interfaces are the ones users never have to think about.
           Every interaction should feel inevitable in hindsight.
