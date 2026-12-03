@@ -23,6 +23,13 @@ export default function AboutHero() {
           meets minimalist aesthetics.
         </h1>
 
+        <p className="text-body-lg text-ink-secondary dark:text-ink-tertiary max-w-[560px] leading-relaxed mb-4">
+          I&apos;m Maula Izza Azizi — most people just call me Zee. Four years into building
+          software, with a Computer Science degree from Institut Teknologi Sepuluh Nopember (ITS)
+          along the way. I started on backend systems and payment infrastructure, and these days
+          I&apos;m at Apple Developer Academy @ BINUS, building iOS products end to end.
+        </p>
+
         <p className="text-body-lg text-ink-secondary dark:text-ink-tertiary max-w-[560px] leading-relaxed">
           I believe the best interfaces are the ones users never have to think about.
           Every interaction should feel inevitable in hindsight.
