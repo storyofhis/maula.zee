@@ -89,6 +89,7 @@ export function BlogSearch({ posts }: Props) {
                 setSelectedCategory(cat);
                 setCurrentPage(1);
               }}
+              aria-pressed={selectedCategory === cat}
               className={`font-mono text-mono-sm px-3.5 min-h-11 inline-flex items-center rounded-full border transition-colors duration-150 ${
                 selectedCategory === cat
                   ? "bg-accent text-ink-inverse border-accent"
