@@ -13,7 +13,7 @@ export default function AboutHero() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: "easeOut" }}
       >
-        <p className="font-mono text-mono-md font-medium uppercase tracking-widest text-ink-primary dark:text-ink-inverse mb-6">
+        <p className="font-mono text-[1.375rem] font-semibold uppercase tracking-wide text-ink-primary dark:text-ink-inverse mb-6">
           Who I Am
         </p>
 
