@@ -2,19 +2,23 @@
 
 import { useEffect, useRef } from "react";
 import { useMotionEnv } from "@/lib/use-motion-env";
+import { useTheme } from "@/components/providers/theme-provider";
 
 /**
  * Dark 3D scene of floating keycaps and interface objects behind the page.
+ * Its materials are tuned for a dark void, so it's dark-mode only; light
+ * mode stays plain rather than showing dark objects on a light background.
  * Three.js is loaded on demand from ./scene, so it stays out of the main bundle.
  */
 export default function FloatingScene() {
   const env = useMotionEnv();
+  const { theme } = useTheme();
   const nearRef = useRef<HTMLCanvasElement>(null);
   const farRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const near = nearRef.current;
-    if (!env || !near) return;
+    if (!env || !near || theme !== "dark") return;
     const [tier, reduced] = env.split(":");
     let dispose: (() => void) | undefined;
     let cancelled = false;
@@ -38,9 +42,9 @@ export default function FloatingScene() {
       cancelled = true;
       dispose?.();
     };
-  }, [env]);
+  }, [env, theme]);
 
-  if (!env) return null;
+  if (!env || theme !== "dark") return null;
 
   return (
     <div aria-hidden="true" className="floating-scene pointer-events-none fixed inset-0 -z-10">
