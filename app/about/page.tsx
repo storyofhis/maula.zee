@@ -96,26 +96,25 @@ export default function AboutPage() {
       <main className="max-w-[1120px] mx-auto px-6 pt-16 pb-32">
         <AboutHero />
 
-        {/* Biography */}
-        {/* <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 mb-16 md:mb-32">
+        {/* Summary */}
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 mb-16 md:mb-32">
           <div className="lg:col-span-4">
-            <p className="font-mono text-label uppercase tracking-widest text-ink-secondary dark:text-ink-tertiary">
-              Biography
+            <p className="lg:sticky lg:top-28 font-mono text-[1.375rem] font-semibold uppercase tracking-wide text-ink-primary dark:text-ink-inverse">
+              Summary
             </p>
           </div>
-          <div className="lg:col-span-8 space-y-6">
-            <p className="text-body-lg text-ink-secondary dark:text-ink-tertiary leading-relaxed">
-              I'm a software engineer with a deep-rooted passion for building scalable, high-performance systems.
-              My journey began with a fascination for crafting seamless user interfaces, which eventually led me
-              into robust backend architectures and payment systems.
+          <GlassCard className="lg:col-span-8 p-8 md:p-10">
+            <p className="relative text-body-lg text-ink-secondary dark:text-ink-tertiary leading-relaxed">
+              Software engineer with 4+ years of experience across frontend, backend, and native
+              iOS development, currently a Product Engineer building native iOS apps since March
+              2026. Spent over a year building event-driven payment gateways and microservices in
+              Go (Golang), with strengths in distributed architecture, scale-out, and caching.
+              Co-built Moobby, an AI commuting iOS app, and shipped it to the App Store, reaching
+              131 first-time downloads and a 23.6% average conversion rate, and I can bring the
+              same end-to-end ownership from launch to iteration to your product team.
             </p>
-            <p className="text-body-lg text-ink-secondary dark:text-ink-tertiary leading-relaxed">
-              I believe software is more than code: it's a medium for solving real-world problems with elegance
-              and precision. Whether optimizing a database query or refining a micro-interaction, I strive for
-              excellence in every detail.
-            </p>
-          </div>
-        </section> */}
+          </GlassCard>
+        </section>
 
         <AboutValues />
 
@@ -175,7 +174,7 @@ export default function AboutPage() {
         <section>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16">
             <div className="lg:col-span-4">
-              <p className="font-mono text-label uppercase tracking-widest text-ink-secondary dark:text-ink-tertiary">
+              <p className="font-mono text-[1.375rem] font-semibold uppercase tracking-wide text-ink-primary dark:text-ink-inverse">
                 Contact
               </p>
             </div>

@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { Camera } from "lucide-react";
 import { GlassCard } from "@/components/atoms/glass-card";
-import { script } from "@/lib/fonts";
 
 const CORNERS = [
   "top-2.5 left-2.5 border-t border-l",
@@ -11,7 +10,7 @@ const CORNERS = [
 ];
 
 /** Polaroid-style glass frame. Pass `src` (a file in public/) once the photo exists. */
-export function PhotoFrame({ src, alt = "Portrait of Zee" }: { src?: string; alt?: string }) {
+export function PhotoFrame({ src, alt = "Portrait of Maula Izza Azizi" }: { src?: string; alt?: string }) {
   return (
     <div className="w-60 lg:w-72 rotate-3 hover:rotate-0 transition-transform duration-500 ease-out">
       <GlassCard className="p-3 pb-2">
@@ -31,8 +30,8 @@ export function PhotoFrame({ src, alt = "Portrait of Zee" }: { src?: string; alt
           ))}
         </div>
         {/* Signature, like ink on the polaroid strip. */}
-        <p className={`${script.className} relative mt-1 pl-2 -rotate-3 text-[40px] leading-none text-ink-primary/85 dark:text-ink-inverse/85`}>
-          Zee
+        <p className="font-display italic font-semibold relative mt-1 pl-2 -rotate-3 text-[22px] leading-none text-ink-primary/85 dark:text-ink-inverse/85 whitespace-nowrap">
+          Maula Izza Azizi
         </p>
       </GlassCard>
     </div>

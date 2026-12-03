@@ -9,7 +9,7 @@ export function ProjectCard({ name, description, year, tags, slug }: Project) {
   return (
     <GlassCard className="flex flex-col h-full p-6">
       <div className="relative flex items-center justify-between mb-5">
-        <span className="font-mono text-mono-sm text-ink-tertiary">{year}</span>
+        <span className="font-mono text-mono-sm text-ink-secondary dark:text-ink-tertiary">{year}</span>
         {caseStudyHref && (
           <ArrowUpRight
             size={16}
@@ -21,7 +21,7 @@ export function ProjectCard({ name, description, year, tags, slug }: Project) {
 
       <h2 className="relative font-display text-display-sm leading-snug tracking-tight text-ink-primary dark:text-ink-inverse mb-2">
         {caseStudyHref ? (
-          <Link href={caseStudyHref} className="after:absolute after:-inset-6 after:z-10 focus-visible:outline-none">
+          <Link href={caseStudyHref} className="after:absolute after:-inset-6 after:z-10 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40">
             {name}
           </Link>
         ) : (

@@ -54,7 +54,7 @@ export default function HomeHero() {
           <a
             href="mailto:azizi.maula@gmail.com"
             aria-label="Email"
-            className="p-1.5 text-ink-tertiary hover:text-ink-primary dark:hover:text-ink-inverse transition-colors duration-150"
+            className="inline-flex items-center justify-center size-11 text-ink-tertiary hover:text-ink-primary dark:hover:text-ink-inverse transition-colors duration-150"
           >
             <Mail size={16} />
           </a>
@@ -63,7 +63,7 @@ export default function HomeHero() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
-            className="p-1.5 text-ink-tertiary hover:text-ink-primary dark:hover:text-ink-inverse transition-colors duration-150"
+            className="inline-flex items-center justify-center size-11 text-ink-tertiary hover:text-ink-primary dark:hover:text-ink-inverse transition-colors duration-150"
           >
             <GitHubIcon size={16} />
           </a>
@@ -72,7 +72,7 @@ export default function HomeHero() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
-            className="p-1.5 text-ink-tertiary hover:text-ink-primary dark:hover:text-ink-inverse transition-colors duration-150"
+            className="inline-flex items-center justify-center size-11 text-ink-tertiary hover:text-ink-primary dark:hover:text-ink-inverse transition-colors duration-150"
           >
             <LinkedInIcon size={16} />
           </a>
