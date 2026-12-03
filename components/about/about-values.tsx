@@ -4,9 +4,15 @@ import { motion } from "framer-motion";
 import { GlassCard } from "@/components/atoms/glass-card";
 import { DollarMark } from "@/components/about/dollar-mark";
 
-const statements: string[] = [
-  "I'd rather try something and be wrong than theorize about it and be right too late. Trial and error is how I actually learn: ship the small version, see what breaks, fix the real thing instead of the imagined one.",
-  "I don't give up when the first direction turns out wrong. I back up, try the next one, and keep going until something actually holds. Getting stuck isn't the problem; stopping is.",
+const statements: { value: string; text: string }[] = [
+  {
+    value: "Curiosity",
+    text: "I'd rather try something and be wrong than theorize about it and be right too late. Trial and error is how I actually learn: ship the small version, see what breaks, fix the real thing instead of the imagined one.",
+  },
+  {
+    value: "Resilience",
+    text: "I don't give up when the first direction turns out wrong. I back up, try the next one, and keep going until something actually holds. Getting stuck isn't the problem; stopping is.",
+  },
 ];
 
 export default function AboutValues() {
@@ -21,7 +27,7 @@ export default function AboutValues() {
         </div>
       </div>
       <div className="lg:col-span-8 space-y-4">
-        {statements.map((statement, i) => (
+        {statements.map(({ value, text }, i) => (
           <motion.div
             key={i}
             initial={{ opacity: 0, y: 20 }}
@@ -31,7 +37,10 @@ export default function AboutValues() {
           >
             <GlassCard className="px-6 py-6">
               <p className="relative text-body-lg text-ink-primary dark:text-ink-inverse max-w-2xl leading-relaxed">
-                {statement}
+                <strong className="italic underline decoration-accent/50 dark:decoration-accent-dark/50 underline-offset-4">
+                  {value}.
+                </strong>{" "}
+                {text}
               </p>
             </GlassCard>
           </motion.div>
