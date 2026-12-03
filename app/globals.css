@@ -120,7 +120,10 @@ body {
 }
 
 .dark .glass {
-  background-color: color-mix(in srgb, var(--background) 65%, transparent);
+  /* Tinted off the muted dark surface, not the page background itself, so the
+     panel reads as glass lifted above the void behind it instead of just more void. */
+  background-color: color-mix(in srgb, var(--color-bg-dark-muted) 65%, transparent);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
 }
 
 /* ── Prose ─────────────────────────────────────────────── */
