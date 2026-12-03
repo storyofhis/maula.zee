@@ -14,6 +14,7 @@
     "@prisma/adapter-pg": "^7.8.0",
     "@prisma/client": "^7.8.0",
     "@tailwindcss/typography": "^0.5.19",
+    "border-beam": "^1.4.1",
     "cobe": "^2.0.1",
     "framer-motion": "^12.38.0",
     "fuse.js": "^7.3.0",
@@ -30,6 +31,7 @@
     "rehype-highlight": "^7.0.2",
     "rehype-raw": "^7.0.0",
     "remark-gfm": "^4.0.1",
+    "thinking-orbs": "^0.3.2",
     "three": "^0.186.1"
   },
   "devDependencies": {
