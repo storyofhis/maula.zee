@@ -4,6 +4,25 @@ import matter from "gray-matter";
 
 const postsDirectory = path.join(process.cwd(), "content/blog");
 
+function formatDate(raw: string): string {
+    // Frontmatter dates come in as either "YYYY-MM-DD" or "Month D, YYYY".
+    // Parse to plain y/m/d first so neither path drifts a day across timezones:
+    // ISO strings parse as UTC midnight, everything else as local midnight.
+    const iso = raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    const [year, month, day] = iso
+        ? [Number(iso[1]), Number(iso[2]), Number(iso[3])]
+        : (() => {
+            const d = new Date(raw);
+            return [d.getFullYear(), d.getMonth() + 1, d.getDate()];
+        })();
+
+    return new Date(year, month - 1, day).toLocaleDateString("en-US", {
+        month: "long",
+        day: "numeric",
+        year: "numeric",
+    });
+}
+
 export interface BlogPost {
     slug: string;
     title: string;
@@ -31,7 +50,7 @@ export function getAllPosts(): BlogPost[] {
             content,
             title: data.title,
             description: data.description,
-            date: data.date,
+            date: formatDate(data.date),
             tags: data.tags || [],
             readTime: data.readTime,
             project: data.project,
