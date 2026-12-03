@@ -11,7 +11,7 @@ export default function Home() {
         <HomeHero />
       </div>
 
-      <footer className="py-6 bg-bg-primary dark:bg-bg-dark">
+      <footer className="py-6 bg-bg-primary dark:bg-bg-dark border-t border-black/[0.07] dark:border-white/[0.04]">
         <div className="max-w-[1120px] mx-auto px-6">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
             <div>
