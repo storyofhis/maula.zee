@@ -11,7 +11,7 @@ export default function Home() {
         <HomeHero />
       </div>
 
-      <footer className="py-6">
+      <footer className="py-6 bg-bg-primary dark:bg-bg-dark">
         <div className="max-w-[1120px] mx-auto px-6">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
             <div>
@@ -27,7 +27,7 @@ export default function Home() {
               <a
                 href="mailto:azizi.maula@gmail.com"
                 aria-label="Email"
-                className="p-2 text-ink-secondary dark:text-ink-tertiary hover:text-ink-primary dark:hover:text-ink-inverse transition-colors duration-150"
+                className="inline-flex items-center justify-center size-11 text-ink-secondary dark:text-ink-tertiary hover:text-ink-primary dark:hover:text-ink-inverse transition-colors duration-150"
               >
                 <Mail size={18} />
               </a>

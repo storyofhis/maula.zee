@@ -16,7 +16,7 @@ export function BlogCard({ title, description, date, readTime, tags, slug }: Blo
   return (
     <GlassCard className="flex flex-col h-full p-6">
       <div className="relative flex items-center justify-between gap-4 mb-4">
-        <div className="flex flex-wrap items-center gap-2 font-mono text-mono-sm text-ink-tertiary">
+        <div className="flex flex-wrap items-center gap-2 font-mono text-mono-sm text-ink-secondary dark:text-ink-tertiary">
           <span>{date}</span>
           <span>·</span>
           <span>{readTime}</span>
@@ -31,7 +31,7 @@ export function BlogCard({ title, description, date, readTime, tags, slug }: Blo
       </div>
 
       <h3 className="relative font-display text-display-md leading-snug tracking-tight text-ink-primary dark:text-ink-inverse mb-3">
-        <Link href={`/blog/${slug}`} className="after:absolute after:-inset-6 after:z-10 focus-visible:outline-none">
+        <Link href={`/blog/${slug}`} className="after:absolute after:-inset-6 after:z-10 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40">
           {title}
         </Link>
       </h3>
