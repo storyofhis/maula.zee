@@ -2,13 +2,14 @@ import { notFound } from "next/navigation";
 import { getCaseStudyBySlug, getAllCaseStudies } from "@/lib/projects-data";
 import { getAllPosts } from "@/lib/blog-data";
 import Link from "next/link";
-import ReactMarkdown from "react-markdown";
+import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeRaw from "rehype-raw";
 import rehypeHighlight from "rehype-highlight";
 import "highlight.js/styles/atom-one-dark.css";
 import { CodeBlock } from "@/components/blog/code-block";
 import { Mermaid } from "@/components/blog/mermaid";
+import { ThinkingNote } from "@/components/projects/thinking-note";
 import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import { GitHubIcon } from "@/components/icons/social-icons";
 
@@ -146,6 +147,8 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                   {children}
                 </a>
               ),
+              // Custom tag from case-study markdown; not a JSX intrinsic, hence the cast.
+              ...({ "thinking-orb": ThinkingNote } as Components),
             }}
           >
             {project.content}
