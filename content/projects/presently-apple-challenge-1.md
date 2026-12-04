@@ -40,4 +40,6 @@ flowchart LR
     Copy -->|Good| Sent["Notification Sent"]
 ```
 
+<thinking-orb>Composing a reminder in the Manis tone, on-device</thinking-orb>
+
 Copy isn't a static template swapping a word or two. It's generated per activity and tone, so "Manis" and "Humor" genuinely read like different voices. Running it on-device means no round-trip and no user data leaving the phone for something as small as a reminder string.
