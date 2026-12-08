@@ -1,7 +1,7 @@
-import { Mail } from "lucide-react";
+// import { Mail } from "lucide-react";
 import HomeHero from "@/components/home/home-hero";
 import AboutExperience from "@/components/about/about-experience";
-import { ZiLogo } from "@/components/icons/zi-logo";
+// import { ZiLogo } from "@/components/icons/zi-logo";
 import { WatermarkName } from "@/components/ui/watermark-name";
 
 export default function Home() {
@@ -14,6 +14,7 @@ export default function Home() {
         <WatermarkName />
       </div>
 
+      {/* Footer temporarily removed to preview the layout without it
       <footer className="py-6 glass border-t border-black/[0.07] dark:border-white/[0.04]">
         <div className="max-w-[1120px] mx-auto px-6">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
@@ -38,6 +39,7 @@ export default function Home() {
           </div>
         </div>
       </footer>
+      */}
     </div>
   );
 }

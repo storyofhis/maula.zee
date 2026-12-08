@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Newsreader, Geist_Mono } from "next/font/google";
-import localFont from "next/font/local";
+import { Inter, Newsreader, Geist_Mono, Playwrite_ID } from "next/font/google";
 import Navbar from "@/components/navbar/navbar";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import "./globals.css";
@@ -22,9 +21,8 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const betterGrade = localFont({
-  src: "../public/fonts/BetterGrade.ttf",
-  variable: "--font-better-grade",
+const playwriteID = Playwrite_ID({
+  variable: "--font-playwrite-id",
   weight: "400",
 });
 
@@ -48,7 +46,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${inter.variable} ${newsreader.variable} ${geistMono.variable} ${betterGrade.variable} h-full antialiased`}
+        className={`${inter.variable} ${newsreader.variable} ${geistMono.variable} ${playwriteID.variable} h-full antialiased`}
         suppressHydrationWarning
       >
         <ThemeProvider>

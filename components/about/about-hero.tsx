@@ -23,8 +23,11 @@ export default function AboutHero() {
 
         <p className="text-body-lg text-ink-secondary dark:text-ink-tertiary max-w-[560px] leading-relaxed text-justify">
           Hello! You can call me{" "}
-          <span className="text-accent dark:text-accent-dark italic">Zi</span>. Software
-          engineer with 4+ years of experience across frontend, backend, and native iOS
+          <span className="text-accent dark:text-accent-dark italic">Zi</span>.{" "}
+          <span className="font-bold underline decoration-accent dark:decoration-accent-dark underline-offset-4 text-ink-primary dark:text-ink-inverse">
+            Software engineer with 4+ years
+          </span>{" "}
+          of experience across frontend, backend, and native iOS
           development, currently a Product Engineer building native iOS apps since March
           2026. Spent over a year building event-driven payment gateways and microservices
           in Go (Golang), with strengths in distributed architecture, scale-out, and
