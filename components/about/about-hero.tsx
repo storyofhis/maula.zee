@@ -2,8 +2,7 @@
 
 import { motion } from "framer-motion";
 import { PhotoFrame } from "@/components/about/photo-frame";
-
-const PHOTO_SRC = "/me.webp";
+import profilePhoto from "@/public/me.webp";
 
 export default function AboutHero() {
   return (
@@ -44,7 +43,7 @@ export default function AboutHero() {
         transition={{ duration: 0.7, ease: "easeOut", delay: 0.15 }}
         className="shrink-0 self-center md:mr-4 lg:mr-10"
       >
-        <PhotoFrame src={PHOTO_SRC} />
+        <PhotoFrame src={profilePhoto} />
       </motion.div>
     </section>
   );
