@@ -2,7 +2,7 @@ export function WatermarkName() {
   return (
     <div
       aria-hidden="true"
-      className="absolute inset-x-0 bottom-0 z-0 flex justify-center items-end overflow-hidden pointer-events-none select-none"
+      className="absolute inset-x-0 bottom-10 z-0 flex justify-center items-end overflow-hidden pointer-events-none select-none"
     >
       <span
         className="font-sans font-extrabold tracking-tighter whitespace-nowrap leading-none

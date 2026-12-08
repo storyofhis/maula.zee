@@ -4,6 +4,7 @@ description: "Continue from part 1 - to practical guide to mastering your jurney
 date: "July 25, 2026"
 readTime: "30 min read"
 tags: ["engineering"]
+draft: true
 ---
 
 **Have You Try this Game [Link](https://github.com/Manoj-engineer/k8squest/tree/main)?**
