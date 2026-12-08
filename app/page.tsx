@@ -1,23 +1,26 @@
 import { Mail } from "lucide-react";
 import HomeHero from "@/components/home/home-hero";
 import AboutExperience from "@/components/about/about-experience";
-import FloatingScene from "@/components/background/floating-scene";
+import { ZiLogo } from "@/components/icons/zi-logo";
+import { WatermarkName } from "@/components/ui/watermark-name";
 
 export default function Home() {
   return (
     <div className="min-h-[calc(100dvh-3.5rem)] flex flex-col">
-      <FloatingScene />
-      <div className="max-w-[1120px] mx-auto px-6 w-full flex-1">
-        <HomeHero />
+      <div className="relative overflow-hidden max-w-[1120px] mx-auto px-6 w-full flex-1">
+        <div className="relative z-10">
+          <HomeHero />
+        </div>
+        <WatermarkName />
       </div>
 
       <footer className="py-6 glass border-t border-black/[0.07] dark:border-white/[0.04]">
         <div className="max-w-[1120px] mx-auto px-6">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
             <div>
-              <p className="font-mono text-mono-sm font-medium text-ink-primary dark:text-ink-inverse mb-1">
-                zee.dev
-              </p>
+              <div className="text-ink-primary dark:text-ink-inverse mb-2">
+                <ZiLogo size={20} />
+              </div>
               <p className="text-body-sm text-ink-secondary dark:text-ink-tertiary">
                 &copy; 2026. Crafted with precision.
               </p>

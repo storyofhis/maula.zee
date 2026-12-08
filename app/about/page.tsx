@@ -96,26 +96,6 @@ export default function AboutPage() {
       <main className="max-w-[1120px] mx-auto px-6 pt-16 pb-32">
         <AboutHero />
 
-        {/* Summary */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 mb-16 md:mb-32">
-          <div className="lg:col-span-4">
-            <p className="lg:sticky lg:top-28 font-mono text-[1.375rem] font-semibold uppercase tracking-wide text-ink-primary dark:text-ink-inverse">
-              Summary
-            </p>
-          </div>
-          <GlassCard className="lg:col-span-8 p-8 md:p-10">
-            <p className="relative text-body-lg text-ink-secondary dark:text-ink-tertiary leading-relaxed">
-              Software engineer with 4+ years of experience across frontend, backend, and native
-              iOS development, currently a Product Engineer building native iOS apps since March
-              2026. Spent over a year building event-driven payment gateways and microservices in
-              Go (Golang), with strengths in distributed architecture, scale-out, and caching.
-              Co-built Moobby, an AI commuting iOS app, and shipped it to the App Store, reaching
-              131 first-time downloads and a 23.6% average conversion rate, and I can bring the
-              same end-to-end ownership from launch to iteration to your product team.
-            </p>
-          </GlassCard>
-        </section>
-
         <AboutValues />
 
         {/* Notes / Retrospectives */}

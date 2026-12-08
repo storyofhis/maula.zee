@@ -23,6 +23,7 @@
   --font-display: var(--font-newsreader), Georgia, serif;
   --font-sans:    var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono:    var(--font-geist-mono), 'JetBrains Mono', monospace;
+  --font-signature: var(--font-better-grade), cursive;
 
   /* Surfaces */
   --color-bg-primary:    #FAFAF9;

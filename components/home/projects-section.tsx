@@ -11,7 +11,7 @@ export interface Project {
   description: string;
   year: string;
   tags: string[];
-  // status: "Live" | "WIP" | "Archived";
+  status?: "Live" | "WIP" | "Archived";
   url?: string;
   github?: string;
   slug?: string;
