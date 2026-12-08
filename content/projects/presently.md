@@ -28,7 +28,7 @@ flowchart LR
     Tone --> Live["Reminders go live"]
 ```
 
-**Pick activities**: daily things to be reminded about, or a custom one. **Set schedule**: one or more times per activity, repeat daily or on specific days. **Notification style**: each activity gets its own tone, and the reminder copy is generated to match (e.g. *"Hai sayang, waktunya makan ya! Tubuhmu butuh energi hari ini 🥰"* for Manis).
+**Pick activities**: daily things to be reminded about, or a custom one. **Set schedule**: one or more times per activity, repeat daily or on specific days. **Notification style**: each activity gets its own tone, and the reminder copy is generated to match (e.g. *"Hey love, time to eat! Your body needs the energy today 🥰"* for Manis).
 
 ## Tech: on-device Foundation Model generates the reminder copy per tone
 
@@ -43,3 +43,21 @@ flowchart LR
 <thinking-orb>Composing a reminder in the Manis tone, on-device</thinking-orb>
 
 Copy isn't a static template swapping a word or two. It's generated per activity and tone, so "Manis" and "Humor" genuinely read like different voices. Running it on-device means no round-trip and no user data leaving the phone for something as small as a reminder string.
+
+## Why it still works in airplane mode
+
+Apple Foundation Model ships its weights inside the OS itself, so a generation call never reaches out past the device: no API key, no endpoint, not even a DNS lookup.
+
+```swift
+#if canImport(FoundationModels)
+if #available(iOS 26.0, *) {
+    return await FoundationModelsEmotionGenerator().generate(activity: activity, style: style)
+} else {
+    return LocalEmotionGenerator().generate(activity: activity, style: style)
+}
+#else
+return LocalEmotionGenerator().generate(activity: activity, style: style)
+#endif
+```
+
+That branch is also the offline fallback for devices that can't run the model at all, older hardware, or anything below iOS 26. Either way, a reminder still gets written: on capable devices, Foundation Model composes it fresh on the Neural Engine; everywhere else, `LocalEmotionGenerator` picks from a fixed set of hand-written lines per tone. Same guarantee, always works, no connection required, just a smaller, less varied voice on the fallback path.

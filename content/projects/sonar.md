@@ -8,7 +8,7 @@ tags: ["SwiftUI", "Swift", "ARKit", "RealityKit", "Vision", "CoreML"]
 # metric: "Develop an app within a week"
 # challenge: "Emerging Tech"
 # status: "Archived"
-github: "https://github.com/storyofhis/refactor-ECS"
+github: "https://github.com/gabriellaawidd/SonAR-ECS"
 ---
 
 ## Design: final screens from the Figma file, covering splash through the wave-feedback flow

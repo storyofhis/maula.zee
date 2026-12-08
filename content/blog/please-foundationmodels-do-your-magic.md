@@ -1,10 +1,10 @@
 ---
 title: "Please Foundation Models, Do Your Magic"
-description: "A practical guide to Apple's on-device Foundation Models framework: from your first LanguageModelSession to structured outputs with @Generable."
+description: "A practical guide to Apple's on-device Foundation Models framework: from your first LanguageModelSession to steering emotional tone and building a graceful fallback, grounded in shipping Presently."
 date: "April 27, 2026"
 readTime: "6 min read"
 tags: ["engineering"]
-project: "presently-apple-challenge-1"
+project: "presently"
 ---
 
 Apple's on-device AI story just became something worth paying attention to. Foundation Models isn't another cloud wrapper: it runs locally, respects privacy by default, and exposes a Swift API that feels like it belongs in UIKit. This is what it looks like to actually build with it.
@@ -14,7 +14,8 @@ Apple's on-device AI story just became something worth paying attention to. Foun
 **TL;DR**, if you're short on time:
 - Foundation Models runs on-device via Apple Silicon, with Private Cloud Compute as a fallback for heavier tasks
 - `LanguageModelSession` is your main interface: stateful, context-aware, async
-- `@Generable` and `@Guide` let you turn model output into typed Swift structs instead of raw strings
+- Swapping the `instructions` string per use case is the real lever — it's how one session type ends up writing a sweet reminder, a neutral one, and a sarcastic one
+- Never trust the output blind: validate it against what you actually asked for, and keep a local fallback for when the model is unavailable or the response doesn't land
 
 ---
 
@@ -46,145 +47,184 @@ Skipping this check will crash on devices that don't meet the hardware requireme
 
 `LanguageModelSession` is stateful: it remembers the conversation. You initialize it with `instructions` (the system prompt that shapes behavior across all turns) and then call `respond(to:)` for each user message.
 
-```swift
-// CoffeeAdvisor.swift: a simple single-turn recommendation session
-import FoundationModels
-
-let session = LanguageModelSession(
-    instructions: "You are a specialty coffee expert. Give concise, opinionated recommendations based on the user's taste preferences."
-)
-
-let response = try await session.respond(
-    to: "I like bright, fruity coffees with low bitterness. What should I try?"
-)
-
-print(response.content)
-// → "Try a washed Ethiopian, Yirgacheffe specifically. Look for light roast. 
-//    You'll get jasmine, blueberry, and almost no bitterness."
-```
-
-The session maintains context across calls, so subsequent prompts can reference earlier exchanges without you managing a message history manually.
-
----
-
-## Tuning output behavior
-
-`GenerationOptions` gives you control over how the model samples. The two parameters you'll reach for most:
-
-**Temperature** ranges from `0.1` to `2.0`. Low values produce deterministic, consistent output: right for structured data or factual answers. High values introduce variety: right for brainstorming or creative generation.
-
-**Sampling strategy** makes this concrete:
-- `.greedy`: always picks the highest-probability token. Zero randomness, maximum consistency.
-- `.random(temperature:)`: samples from the probability distribution at the given temperature.
+In [Presently](/projects/presently), the reminder app I built around this framework, every notification body is a session generated fresh, per activity and per tone:
 
 ```swift
-// Consistent extraction: greedy sampling for structured tasks
-let extractionOptions = GenerationOptions(
-    sampling: .greedy,
-    maximumResponseTokens: 200
-)
+// EmotionGenerator.swift
+@available(iOS 26.0, *)
+struct FoundationModelsEmotionGenerator {
+    func generate(activity: String, style: EmotionStyle) async -> String {
+        let session = LanguageModelSession(instructions: makeInstructions(for: style))
+        let prompt = makePrompt(activity: activity, style: style)
 
-// Creative suggestion: random sampling with elevated temperature
-let creativeOptions = GenerationOptions(
-    sampling: .random(temperature: 1.3),
-    maximumResponseTokens: 500
-)
+        do {
+            let response = try await session.respond(to: prompt)
+            let trimmed = response.content.trimmingCharacters(in: .whitespacesAndNewlines)
 
-let response = try await session.respond(
-    to: prompt,
-    options: creativeOptions
-)
-```
-
-The tradeoff is real: high temperature gives you variety, but it also gives you hallucinations. For anything user-facing that claims to be factual, stay below `0.7`.
-
----
-
-## Specialized model variants
-
-The default model is general-purpose, but Foundation Models exposes task-specific variants through `SystemLanguageModel`:
-
-```swift
-// Use the content tagging variant for classification tasks
-let tagger = LanguageModelSession(
-    model: SystemLanguageModel(useCase: .contentTagging),
-    instructions: "Extract topic tags from article text. Return only the tags, comma-separated."
-)
-```
-
-`.contentTagging` is optimized for extraction and classification: lower latency than the general model for these tasks, and less prone to generating prose when you only want labels.
-
----
-
-## Guardrails
-
-Foundation Models ships with a content safety layer that filters harmful outputs before they reach your app. You can configure guardrail behavior through the session:
-
-```swift
-let safeSession = LanguageModelSession(
-    instructions: "You are a customer support agent for a children's educational app.",
-    guardrails: .default  // Strict filtering: appropriate for minors
-)
-```
-
-The guardrails aren't a checkbox: they actively shape what the model will generate. For consumer-facing features, this is the right default. For developer tools or admin surfaces where you've authenticated the user, you might relax them. Know the tradeoff before you disable anything.
-
----
-
-## Structured output with `@Generable`
-
-Raw strings are the wrong return type for most app features. If you're asking the model to extract data, you want a typed struct, not a string you have to parse.
-
-`@Generable` makes the model's output conform to your type. `@Guide` adds a natural-language constraint on each property, steering generation toward valid values.
-
-```swift
-// CoffeeRecommendation.swift: structured output from the model
-import FoundationModels
-
-@Generable
-struct CoffeeRecommendation {
-    @Guide("The specific coffee name and origin, e.g. 'Yirgacheffe, Ethiopia'")
-    var name: String
-
-    @Guide("Tasting notes as a short phrase, e.g. 'blueberry, jasmine, citrus'")
-    var tastingNotes: String
-
-    @Guide("Recommended roast level: light, medium, or dark")
-    var roastLevel: String
-
-    @Guide("Why this matches the user's stated preferences, in one sentence")
-    var rationale: String
+            guard !trimmed.isEmpty,
+                  trimmed.lowercased().contains(activity.lowercased()) else {
+                return LocalEmotionGenerator().generate(activity: activity, style: style)
+            }
+            return trimmed
+        } catch {
+            return LocalEmotionGenerator().generate(activity: activity, style: style)
+        }
+    }
 }
-
-// Usage: the model returns a CoffeeRecommendation, not a String
-let session = LanguageModelSession(
-    instructions: "You are a specialty coffee expert."
-)
-
-let recommendation: CoffeeRecommendation = try await session.respond(
-    to: "I want something fruity and low bitterness",
-    generating: CoffeeRecommendation.self
-)
-
-print(recommendation.name)         // "Yirgacheffe, Ethiopia"
-print(recommendation.tastingNotes) // "blueberry, jasmine, citrus"
 ```
 
-This is where Foundation Models earns its place in production code. You're not doing string parsing or JSON decoding: you're working with a typed model your compiler can verify.
+No conversation history to manage here — each reminder is a single-turn ask, so a new session per call is the right call. The interesting part isn't the session API itself, it's what goes into `instructions`.
 
-The `@Guide` annotations aren't just documentation. They're part of the prompt: the framework passes them to the model as constraints during generation. More specific guides produce more reliable outputs.
+---
+
+## Steering emotional tone through instructions, not sampling
+
+You could reach for `GenerationOptions` and push temperature up for variety, but that trades consistency for randomness across the board, it doesn't give you three distinct *voices*. What actually produces a sweet reminder versus a sarcastic one is the `instructions` string itself, rewritten per tone:
+
+```swift
+// EmotionGenerator.swift — one base instruction, three emotional styles layered on top
+private func makeInstructions(for style: EmotionStyle) -> String {
+    let base = """
+    You are a friendly daily reminder assistant inside a habit app.
+    Always reply in natural, conversational English (casual, everyday tone).
+    Write exactly 1 sentence. Maximum 15 words.
+    Always mention the activity name explicitly.
+    No quotes, no bullet points, no explanation — just the reminder sentence.
+    """
+
+    let styleGuide: String
+    switch style {
+    case .sweet:
+        styleGuide = """
+        Tone: \(style.promptHintInEnglish), like a close friend or partner gently reminding you.
+        Make the person feel cared for, not pressured.
+        Example feel: "Hey, let's get your workout in — your body will thank you!"
+        """
+    case .neutral:
+        styleGuide = """
+        Tone: \(style.promptHintInEnglish), like a smart planner or assistant.
+        Be direct and efficient. No fluff, no emotion, just a clean reminder.
+        """
+    case .humor:
+        styleGuide = """
+        Tone: \(style.promptHintInEnglish), like a funny best friend who won't let you skip.
+        Use light sarcasm, playful guilt-tripping, or silly urgency.
+        """
+    }
+
+    return base + "\n\n" + styleGuide
+}
+```
+
+Same model, same session type, same `respond(to:)` call — the only thing that changes between a sweet reminder and a humorous one is which string got built before the session was created. That's the actual technique behind "emotional response" generation: a fixed structural contract (one sentence, mention the activity, no fluff) plus a tone layer that gets swapped at call time. The `@Guide`-style constraint lives in prose, not in a type.
+
+---
+
+## Structuring the input before it reaches the model
+
+The model only ever sees two primitives: an activity name and a tone. Everything else, the schedule, the weekday rules, the live-activity state, stays out of the prompt entirely. That split comes from how the data model is shaped upstream:
+
+```swift
+// Activity.swift
+struct Activity: Identifiable, Hashable, Codable {
+    var title: String
+    var emotionStyle: EmotionStyle
+    var times: [Date]
+    var customMessage: String?
+    // ...
+}
+```
+
+And the call site, inside the daily scheduling pass:
+
+```swift
+// NotificationScheduler.swift
+let generator = EmotionGenerator()
+
+for activity in activities where activity.isSelected {
+    let body: String
+    if let customMessage = activity.customMessage, !customMessage.isEmpty {
+        body = customMessage
+    } else {
+        body = await generator.generate(activity: activity.title, style: activity.emotionStyle)
+    }
+    // ... schedule the notification with `body`
+}
+```
+
+Narrowing the input to exactly `(title, style)` before it ever reaches `makePrompt` is what keeps the prompt small and the output predictable. It also buys a free escape hatch: `customMessage` lets a user override the model entirely with their own text, no generation needed at all. Structuring the input isn't just a type-safety nicety, it's what decides how much the model actually has to get right.
+
+---
+
+## Guardrails, and the error you'll actually hit
+
+Foundation Models ships with a content safety layer that filters harmful outputs before they reach your app, on by default, no setup needed. You don't see it until it fires, and when it does, it surfaces as a typed `LanguageModelSession.GenerationError`:
+
+```swift
+// EmotionGenerator.swift
+private func handleError(_ error: LanguageModelSession.GenerationError) {
+    switch error {
+    case .exceededContextWindowSize:
+        print("⚠️ Foundation Models: context window exceeded")
+    case .guardrailViolation:
+        print("⚠️ Foundation Models: guardrail violation")
+    case .unsupportedLanguageOrLocale:
+        print("⚠️ Foundation Models: unsupported language/locale")
+    default:
+        print("⚠️ Foundation Models error: \(error)")
+    }
+}
+```
+
+`.unsupportedLanguageOrLocale` is the one that actually bit me. Presently originally instructed the model to reply in Bahasa Indonesia, the app's primary language, and the on-device model kept failing on that instruction, silently falling back to the local canned strings far more often than it should have. Apple's on-device model's language support is real but narrower than the marketing copy implies; English is the safe default. Writing the `instructions` and prompts in English and keeping the rest of the UI localized separately fixed it. The lesson: pick the model's language on its terms, not your app's.
+
+---
+
+## Validating unstructured output, and always keeping a fallback
+
+Not every use case needs `@Generable`. A one-sentence reminder is still just a `String` — structured generation earns its place when you need typed, nested data; for short free text, the discipline has to live in validation instead of a schema:
+
+```swift
+// EmotionGenerator.swift
+guard !trimmed.isEmpty,
+      trimmed.lowercased().contains(activity.lowercased()) else {
+    print("⚠️ Validation failed, using local fallback.")
+    return LocalEmotionGenerator().generate(activity: activity, style: style)
+}
+return trimmed
+```
+
+The check is deliberately cheap: non-empty, and it actually mentions the activity it was asked to remind about. Anything that fails that bar, or throws, or the device simply doesn't support Foundation Models at all, falls through to `LocalEmotionGenerator`, a plain `switch` over hand-written strings per tone:
+
+```swift
+struct LocalEmotionGenerator {
+    func generate(activity: String, style: EmotionStyle) -> String {
+        let a = activity.lowercased()
+        switch style {
+        case .sweet:
+            return [
+                "Hai sayang, yuk \(a) sekarang ya, pelan-pelan aja.",
+                "Udah waktunya \(a), semangat ya kamu pasti bisa!"
+            ].randomElement()!
+        // .neutral, .humor follow the same shape
+        }
+    }
+}
+```
+
+This is the part of building on-device that's easy to skip in a demo and impossible to skip in production: Foundation Models isn't available on every device, and even where it is, a single generation can still fail the checks above. The fallback isn't a defensive afterthought — it's a second, fully independent code path that has to produce a shippable result every time the first one doesn't.
 
 ---
 
 ## What I'd keep in mind going forward
 
-Foundation Models is still a 1.0 API on a 1.0 deployment: the on-device model is capable but not unlimited, and availability is gated by hardware generation. Build with graceful degradation from the start, not as an afterthought.
+Foundation Models is still a 1.0 API on a 1.0 deployment: the on-device model is capable but not unlimited, and availability is gated by hardware generation. Build with graceful degradation from the start, not as an afterthought — a local fallback generator isn't optional, it's what keeps the feature working on the device that has no Apple Intelligence at all.
 
-The `@Generable` pattern is the most production-ready part of the framework. Start there, with constrained structured types, before reaching for open-ended text generation. Constrained output is easier to test, easier to validate, and much harder to break unexpectedly.
+Treat the model's `instructions` as the real API surface. Whether you're steering structure with `@Generable` or steering tone with prose the way Presently does, the string you hand to `LanguageModelSession` is doing more of the work than any sampling parameter ever will.
+
+Check the model's actual language support before you commit to one. It's tempting to assume an on-device assistant will just work in your app's primary language; it's safer to default to English for the model and localize everything else around the generated text, not inside it.
 
 The privacy story is genuinely differentiating. If your app handles sensitive data (health, finance, personal communications), the on-device guarantee is worth architecting around. It's not just a marketing bullet; it changes what features you can responsibly build.
-
-What I'm most curious about is how the model evolves across OS versions without developer intervention. If the weights update silently, does your `@Generable` output stay stable? Apple hasn't said much about this yet, and it seems like the question worth asking before you ship anything critical.
 
 ---
 

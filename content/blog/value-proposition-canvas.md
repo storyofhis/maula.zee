@@ -4,7 +4,7 @@ description: "A Visual representation of how your product or service intersect w
 date: "July 25, 2026"
 readTime: "5 min read"
 tags: ["product"]
-project: "scouters-apple-challenge-4"
+project: "scouters"
 ---
 
 I first heard about this topic when I joined Apple Developer Academy @ BINUS, Tangerang, where one of the mentors, Ci Valen, told me that a `value proposition canvas` is a tool for marketing experts, product owners, and value creators.

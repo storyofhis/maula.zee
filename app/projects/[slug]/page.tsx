@@ -71,7 +71,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             {project.tagline}
           </p>
 
-          {project.url && project.url !== "#" && (
+          {project.url && project.url !== "#" ? (
             <a
               href={project.url}
               target="_blank"
@@ -80,6 +80,16 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             >
               Let&apos;s Try
               <ExternalLink size={15} />
+            </a>
+          ) : project.github && (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 border border-black/10 dark:border-white/12 bg-white/60 dark:bg-white/[0.04] text-ink-primary dark:text-ink-inverse px-5 py-2.5 rounded-md text-body-sm font-medium hover:border-black/20 dark:hover:border-white/25 transition-colors duration-150 mb-8"
+            >
+              See this Project
+              <GitHubIcon size={15} />
             </a>
           )}
 
@@ -90,7 +100,6 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             </div>
           )}
 
-          {/* Tags + external links */}
           <div className="flex flex-wrap items-center gap-2 pt-6 border-t border-border-subtle dark:border-border-strong">
             {project.tags.map((tag) => (
               <span
@@ -100,30 +109,6 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 {tag}
               </span>
             ))}
-            <div className="flex items-center gap-3 ml-auto">
-              {project.github && (
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${project.title} on GitHub`}
-                  className="text-ink-tertiary hover:text-ink-primary dark:hover:text-ink-inverse transition-colors duration-150"
-                >
-                  <GitHubIcon size={14} />
-                </a>
-              )}
-              {project.url && project.url !== "#" && (
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${project.title} external link`}
-                  className="text-ink-tertiary hover:text-ink-primary dark:hover:text-ink-inverse transition-colors duration-150"
-                >
-                  <ExternalLink size={14} />
-                </a>
-              )}
-            </div>
           </div>
         </header>
 

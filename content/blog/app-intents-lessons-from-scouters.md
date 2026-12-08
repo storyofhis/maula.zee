@@ -4,7 +4,7 @@ description: "Siri, the Shortcuts app, and a Live Activity's own buttons all run
 date: "2026-08-27"
 tags: ["engineering"]
 readTime: "7 min read"
-project: "scouters-apple-challenge-4"
+project: "scouters"
 ---
 
 # Three Intents, Three Surfaces: What Scouters Taught Me About App Intents
