@@ -41,7 +41,7 @@ const projects: Project[] = [
     tags: ["Swift", "SpriteKit", "Game Center"],
     // challenge: "Research Challenge",
     github: "https://github.com/storyofhis/caprince",
-    slug: "capyrun-apple-challenge-2",
+    slug: "capyrun",
   },
   {
     name: "Presently",
@@ -49,7 +49,7 @@ const projects: Project[] = [
     year: "2026",
     // status: "Archived",
     tags: ["SwiftUI", "Swift", "Apple Foundation Model"],
-    slug: "presently-apple-challenge-1",
+    slug: "presently",
   },
   // {
   //   name: "PayRun",
@@ -67,8 +67,8 @@ const projects: Project[] = [
     // status: "Archived",
     // challenge: "Urban Living Experience",
     tags: ["Swift"],
-    url: "#",
-    slug: "scouters-apple-challenge-4",
+    github: "https://github.com/storyofhis/challenge-4",
+    slug: "scouters",
   },
   {
     name: "SonAR",
@@ -77,9 +77,8 @@ const projects: Project[] = [
     // status: "Archived",
     // challenge: "Emerging Tech",
     tags: ["SwiftUI", "Swift", "ARKit", "RealityKit", "Vision", "CoreML"],
-    github: "https://github.com/storyofhis/refactor-ECS",
-    url: "#",
-    slug: "sonar-apple-challenge-5",
+    github: "https://github.com/gabriellaawidd/SonAR-ECS",
+    slug: "sonar",
   },
   {
     name: "Moobby",

@@ -8,6 +8,7 @@ tags: ["SwiftUI", "Swift"]
 # metric: "Develop an app within a week"
 # challenge: "Urban Living Experience"
 # status: "Archived"
+github: "https://github.com/storyofhis/challenge-4"
 ---
 
 ## Design: final screens from the Figma file, covering onboarding through a completed child check-in
