@@ -150,5 +150,148 @@ Allows William to:
 so that procrastinated runners like William can tracks progression with stats of user overtime, and doesn't feel overwhelmed by complicated programs. </div>
 </div>
 
+## Tech: live tracking during a run, from raw sensors to the map
+
+The Run Page shows a live map, pace, and an activity badge ("Running Mode", "Walk Mode", "Stationary Mode") that updates while the user moves. That badge isn't guessed from GPS speed, it comes from CoreMotion, running alongside CoreLocation:
+
+```swift
+// LocationService.swift — route + distance, fired on every location update
+class LocationService: NSObject, CLLocationManagerDelegate {
+    var onLocationUpdate: (([CLLocationCoordinate2D]) -> Void)?
+    var onDistanceUpdate: ((Double) -> Void)?
+
+    func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+        guard let location = locations.last else { return }
+        coordinates.append(location.coordinate)
+        onLocationUpdate?(coordinates)
+
+        if coordinates.count > 1 {
+            let previous = CLLocation(latitude: coordinates[coordinates.count - 2].latitude,
+                                      longitude: coordinates[coordinates.count - 2].longitude)
+            totalDistance += (location.distance(from: previous) / 1000.0)
+            onDistanceUpdate?(totalDistance)
+        }
+    }
+}
+```
+
+```swift
+// MotionService.swift — classifies movement independently of GPS
+class MotionService {
+    var onActivityUpdate: ((String) -> Void)?
+
+    func startTracking() {
+        guard CMMotionActivityManager.isActivityAvailable() else { return }
+        activityManager.startActivityUpdates(to: .main) { [weak self] activity in
+            guard let activity = activity else { return }
+            if activity.running { self?.onActivityUpdate?("Running Mode") }
+            else if activity.walking { self?.onActivityUpdate?("Walk Mode") }
+            else { self?.onActivityUpdate?("Stationary Mode") }
+        }
+    }
+}
+```
+
+Both services only talk through closures, neither knows the other exists. `RunTrackerViewModel` is what wires them into one `@Observable` state the Run Page can bind to directly:
+
+```swift
+// RunTrackerViewModel.swift
+init() {
+    locationService.onLocationUpdate = { [weak self] coords in self?.coordinates = coords }
+    locationService.onDistanceUpdate = { [weak self] dist in self?.distance = dist }
+    motionService.onActivityUpdate = { [weak self] act in self?.currentActivity = act }
+}
+
+func startSession() {
+    sessionState = .running
+    locationService.startTracking()
+    motionService.startTracking()
+    startTimer()
+}
+```
+
+That separation is what makes the Run Page's map, pace, and activity badge update independently and in real time, each sensor stream owns one job, and the view model is the only thing that has to know about all three.
+
+## Tech: daily steps and calories from HealthKit
+
+The Home Page's step count and calories-burned tiles read from HealthKit, requested once when the home screen first appears:
+
+```swift
+// HealthKitManager.swift
+func requestAuthorization() {
+    guard HKHealthStore.isHealthDataAvailable() else { return }
+    guard let stepType = HKQuantityType.quantityType(forIdentifier: .stepCount),
+          let calorieType = HKQuantityType.quantityType(forIdentifier: .activeEnergyBurned) else { return }
+
+    healthStore.requestAuthorization(toShare: nil, read: [stepType, calorieType]) { [weak self] success, _ in
+        Task { @MainActor in
+            self?.isAuthorized = success
+            if success {
+                self?.fetchTodaySteps()
+                self?.fetchTodayCalories()
+            }
+        }
+    }
+}
+```
+
+```swift
+// mainPageView.swift
+@State private var healthKit = HealthKitManager.shared
+// ...
+.onAppear { healthKit.requestAuthorization() }
+// ...
+Text("\(Int(healthKit.stepCount))")
+Text(String(format: "%.0f", healthKit.caloriesBurned))
+```
+
+`HealthKitManager` is a single `@Observable` singleton, so the moment `fetchTodaySteps`/`fetchTodayCalories` resolve on the main actor, every view reading `healthKit.stepCount` or `healthKit.caloriesBurned` just updates, no manual refresh call needed from the view itself.
+
+## Tech: syncing the widget's capybara storyline from the main app's run data
+
+The Widget Storyline (the capybara/castle narrative on the home screen) doesn't run its own tracking logic, it just reflects progress the main app already computed. The two live in separate processes, so there's no shared memory to read from directly:
+
+```mermaid
+flowchart LR
+    Run["Run finished /\nTraining day marked done"] --> Stats["UserStats.recordDayCompleted\n(SwiftData)"]
+    Stats --> Encode["Encode StorylineProgress\nas JSON"]
+    Encode --> Group["Shared App Group\nUserDefaults"]
+    Group --> Reload["WidgetCenter\n.reloadTimelines"]
+    Reload --> Widget["Widget reads the same\nApp Group, redraws"]
+```
+
+```swift
+// UserStats.swift — called every time a training day flips to isCompleted
+func recordDayCompleted(allWeeks: [TrainingWeek]) {
+    // ...recompute totalDaysCompleted, programProgress...
+
+    var perWeekArray = allWeeks.map { $0.days.filter(\.isCompleted).count }
+    while perWeekArray.count < 6 { perWeekArray.append(0) }
+
+    let progress = StorylineProgress(perWeekCompleted: Array(perWeekArray.prefix(6)))
+    if let data = try? JSONEncoder().encode(progress),
+       let defaults = UserDefaults(suiteName: "group.com.appleacademy.caprince.share") {
+        defaults.set(data, forKey: "storyline.progress")
+        WidgetCenter.shared.reloadTimelines(ofKind: "caprinceWidget")
+    }
+}
+```
+
+The widget's `TimelineProvider` opens that same App Group suite and decodes whatever's there, falling back to an empty storyline if nothing's been written yet:
+
+```swift
+// caprinceWidget.swift
+fileprivate func loadProgress() -> StorylineProgress {
+    if let defaults = UserDefaults(suiteName: kStorylineUserDefaultsSuite),
+       let data = defaults.data(forKey: "storyline.progress"),
+       let model = try? JSONDecoder().decode(StorylineProgress.self, from: data) {
+        return model
+    }
+    return StorylineProgress.default()
+}
+```
+
+No push, no polling, the main app writes once on every completed day and explicitly tells the widget to redraw. That's the whole sync mechanism: a JSON blob in a shared container, read on demand.
+
 ## Challenges: technical, product, and execution problems the team hit
 - **Technical: No have much time to develop in Widget** hard to synchronize the state in from main app and 
