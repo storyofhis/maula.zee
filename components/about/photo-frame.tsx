@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import { Camera } from "lucide-react";
 import { GlassCard } from "@/components/atoms/glass-card";
 
@@ -9,8 +9,8 @@ const CORNERS = [
   "bottom-2.5 right-2.5 border-b border-r",
 ];
 
-/** Polaroid-style glass frame. Pass `src` (a file in public/) once the photo exists. */
-export function PhotoFrame({ src, alt = "Portrait of Maula Izza Azizi" }: { src?: string; alt?: string }) {
+/** Polaroid-style glass frame. Pass `src` as a static import so content changes bust the image cache automatically. */
+export function PhotoFrame({ src, alt = "Portrait of Maula Izza Azizi" }: { src?: string | StaticImageData; alt?: string }) {
   return (
     <div className="w-60 lg:w-72 rotate-3 hover:rotate-0 transition-transform duration-500 ease-out">
       <GlassCard className="p-3 pb-2">
