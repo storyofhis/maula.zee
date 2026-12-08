@@ -172,8 +172,8 @@ export default function AboutPage() {
                   <Mail size={15} /> Get in touch
                 </a>
                 <a
-                  href="/CV-Maula.pdf"
-                  download="CV Maula.pdf"
+                  href="/CV%20Maula%20Azizi.pdf"
+                  download="CV Maula Azizi.pdf"
                   className="inline-flex items-center gap-2 border border-black/10 dark:border-white/12 bg-white/60 dark:bg-white/[0.04] text-ink-primary dark:text-ink-inverse px-5 py-2.5 rounded-md text-body-sm font-medium hover:border-black/20 dark:hover:border-white/25 transition-colors duration-150"
                 >
                   <Download size={15} /> Download CV
