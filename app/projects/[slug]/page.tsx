@@ -9,6 +9,8 @@ import rehypeHighlight from "rehype-highlight";
 import "highlight.js/styles/atom-one-dark.css";
 import { CodeBlock } from "@/components/blog/code-block";
 import { Mermaid } from "@/components/blog/mermaid";
+import { LikeButton } from "@/components/blog/like-button";
+import { CommentSection } from "@/components/blog/comment-section";
 import { ThinkingNote } from "@/components/projects/thinking-note";
 import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import { GitHubIcon } from "@/components/icons/social-icons";
@@ -157,6 +159,9 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             {project.content}
           </ReactMarkdown>
         </div>
+
+        <LikeButton slug={slug} />
+        <CommentSection slug={slug} />
 
         {/* Related writing */}
         {relatedPosts.length > 0 && (
