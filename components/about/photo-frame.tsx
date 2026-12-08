@@ -30,7 +30,7 @@ export function PhotoFrame({ src, alt = "Portrait of Maula Izza Azizi" }: { src?
           ))}
         </div>
         {/* Signature, like ink on the polaroid strip. */}
-        <p className="font-display italic font-semibold relative mt-1 pl-2 -rotate-3 text-[22px] leading-none text-ink-primary/85 dark:text-ink-inverse/85 whitespace-nowrap">
+        <p className="font-signature relative mt-1 pl-2 -rotate-3 text-[28px] leading-none text-ink-primary/85 dark:text-ink-inverse/85 whitespace-nowrap">
           Maula Izza Azizi
         </p>
       </GlassCard>

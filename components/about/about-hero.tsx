@@ -18,14 +18,20 @@ export default function AboutHero() {
         </p>
 
         <h1 className="font-display text-display-xl leading-[1.15] md:leading-[1.1] tracking-tight text-ink-primary dark:text-ink-inverse mb-6 md:mb-8 text-balance max-w-[640px]">
-          A Product Engineer who thrives where{" "}
-          <span className="text-accent dark:text-accent-dark italic">technical complexity</span>{" "}
-          meets minimalist aesthetics.
+          Maula Izza Azizi.
         </h1>
 
-        <p className="text-body-lg text-ink-secondary dark:text-ink-tertiary max-w-[560px] leading-relaxed">
-          I believe the best interfaces are the ones users never have to think about.
-          Every interaction should feel inevitable in hindsight.
+        <p className="text-body-lg text-ink-secondary dark:text-ink-tertiary max-w-[560px] leading-relaxed text-justify">
+          Hello! You can call me{" "}
+          <span className="text-accent dark:text-accent-dark italic">Zi</span>. Software
+          engineer with 4+ years of experience across frontend, backend, and native iOS
+          development, currently a Product Engineer building native iOS apps since March
+          2026. Spent over a year building event-driven payment gateways and microservices
+          in Go (Golang), with strengths in distributed architecture, scale-out, and
+          caching. Co-built Moobby, an AI commuting iOS app, and shipped it to the App
+          Store, reaching 131 first-time downloads and a 23.6% average conversion rate,
+          and I can bring the same end-to-end ownership from launch to iteration to your
+          product team.
         </p>
       </motion.div>
 

@@ -81,6 +81,15 @@ const projects: Project[] = [
     url: "#",
     slug: "sonar-apple-challenge-5",
   },
+  {
+    name: "Moobby",
+    description: "A KRL commute companion for Jakarta's Green Line that tells a disrupted rider which alternative actually fits their trip.",
+    year: "2026",
+    status: "Live",
+    tags: ["SwiftUI", "Swift", "MapKit", "CoreLocation", "WidgetKit", "App Intents"],
+    url: "https://apps.apple.com/id/app/moobby/id6828776530?l=id",
+    slug: "moobby",
+  },
 ];
 
 export default function ProjectsPage() {
@@ -107,7 +116,9 @@ export default function ProjectsPage() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        {projects.map((project, i) => (
+        {[...projects]
+          .sort((a, b) => Number(b.status === "Live") - Number(a.status === "Live"))
+          .map((project, i) => (
           <motion.div
             key={project.name}
             initial={{ opacity: 0, y: 20 }}

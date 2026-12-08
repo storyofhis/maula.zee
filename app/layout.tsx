@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Newsreader, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import Navbar from "@/components/navbar/navbar";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import "./globals.css";
@@ -19,6 +20,12 @@ const newsreader = Newsreader({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+const betterGrade = localFont({
+  src: "../public/fonts/BetterGrade.ttf",
+  variable: "--font-better-grade",
+  weight: "400",
 });
 
 export const metadata: Metadata = {
@@ -41,7 +48,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${inter.variable} ${newsreader.variable} ${geistMono.variable} h-full antialiased`}
+        className={`${inter.variable} ${newsreader.variable} ${geistMono.variable} ${betterGrade.variable} h-full antialiased`}
         suppressHydrationWarning
       >
         <ThemeProvider>

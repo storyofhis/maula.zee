@@ -29,6 +29,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   if (!project) notFound();
 
   const relatedPosts = getAllPosts().filter((p) => p.project === slug);
+  const metaParts = [project.year, project.role, project.timeline].filter(Boolean);
 
   return (
     <article className="min-h-screen pt-16 pb-24 px-6">
@@ -46,15 +47,20 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         {/* Header */}
         <header className="mb-12">
           <div className="flex flex-wrap items-center gap-2 font-mono text-mono-sm text-ink-tertiary mb-6">
-            <span>{project.year}</span>
-            <span className="opacity-30">·</span>
-            <span>{project.role}</span>
-            <span className="opacity-30">·</span>
-            <span>{project.timeline}</span>
-            <span className="opacity-30">·</span>
-            <span className={`px-2 py-0.5 rounded-full text-[10px] uppercase tracking-widest ${statusColors[project.status]}`}>
-              {project.status}
-            </span>
+            {metaParts.map((part, i) => (
+              <span key={part} className="flex items-center gap-2">
+                {i > 0 && <span className="opacity-30">·</span>}
+                {part}
+              </span>
+            ))}
+            {project.status && (
+              <span className="flex items-center gap-2">
+                {metaParts.length > 0 && <span className="opacity-30">·</span>}
+                <span className={`px-2 py-0.5 rounded-full text-[10px] uppercase tracking-widest ${statusColors[project.status]}`}>
+                  {project.status}
+                </span>
+              </span>
+            )}
           </div>
 
           <h1 className="font-display text-display-xl leading-[1.1] tracking-tight text-ink-primary dark:text-ink-inverse mb-4">
@@ -64,6 +70,18 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           <p className="text-body-lg text-ink-secondary dark:text-ink-tertiary leading-relaxed mb-8">
             {project.tagline}
           </p>
+
+          {project.url && project.url !== "#" && (
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-accent text-ink-inverse px-5 py-2.5 rounded-md text-body-sm font-medium hover:bg-accent-hover transition-colors duration-150 mb-8"
+            >
+              Let&apos;s Try
+              <ExternalLink size={15} />
+            </a>
+          )}
 
           {project.metric && (
             <div className="inline-flex items-center gap-3 bg-accent/5 dark:bg-accent-dark/5 border border-accent/20 dark:border-accent-dark/20 rounded-md px-4 py-3 mb-8">
