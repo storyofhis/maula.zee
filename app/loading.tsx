@@ -10,9 +10,19 @@ export default function Loading() {
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
-          className="text-2xl font-bold tracking-tighter text-zinc-900 dark:text-zinc-50"
+          className="text-zinc-900 dark:text-zinc-50"
         >
-          ZEE<span className="text-zinc-400">.</span>
+          <svg width="40" height="40" viewBox="0 0 512 512" role="img" aria-label="zi logo">
+            <path
+              d="M 176 218 L 284 218 L 176 344 L 254 344 Q 332 344 332 266 L 332 232 L 332 344"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="38"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <circle cx="332" cy="166" r="22" fill="currentColor" />
+          </svg>
         </motion.div>
         
         <div className="w-48 h-[1px] bg-zinc-100 dark:bg-zinc-900 overflow-hidden relative">

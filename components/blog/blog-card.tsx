@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { GlassCard, PillTag } from "../atoms/glass-card";
+import { GlassCard, PillTag, CardArrow } from "../atoms/glass-card";
 import { ViewCounter } from "./view-counter";
 
 interface BlogCardProps {
@@ -23,11 +22,7 @@ export function BlogCard({ title, description, date, readTime, tags, slug }: Blo
           <span>·</span>
           <ViewCounter slug={slug} noIncrement={true} />
         </div>
-        <ArrowUpRight
-          size={16}
-          aria-hidden="true"
-          className="shrink-0 text-ink-tertiary opacity-0 -translate-x-1 translate-y-1 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 group-hover:text-accent dark:group-hover:text-accent-dark transition-all duration-300 ease-out"
-        />
+        <CardArrow />
       </div>
 
       <h3 className="relative font-display text-display-md leading-snug tracking-tight text-ink-primary dark:text-ink-inverse mb-3">

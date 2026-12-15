@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { GlassCard, PillTag } from "../atoms/glass-card";
+import { GlassCard, PillTag, CardArrow } from "../atoms/glass-card";
 import { StatusBadge } from "../atoms/status-badge";
 import type { Project } from "../home/projects-section";
 
@@ -29,13 +28,7 @@ export function ProjectCard({ name, description, year, tags, slug, status, url }
         </div>
         <div className="flex items-center gap-2">
           <span className="font-mono text-mono-sm text-ink-secondary dark:text-ink-tertiary">{year}</span>
-          {caseStudyHref && (
-            <ArrowUpRight
-              size={16}
-              aria-hidden="true"
-              className="text-ink-tertiary opacity-0 -translate-x-1 translate-y-1 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 group-hover:text-accent dark:group-hover:text-accent-dark transition-all duration-300 ease-out"
-            />
-          )}
+          {caseStudyHref && <CardArrow />}
         </div>
       </div>
 

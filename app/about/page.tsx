@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Mail, Download, ArrowRight } from "lucide-react";
-import { GitHubIcon, LinkedInIcon } from "@/components/icons/social-icons";
+import { GitHubIcon, LinkedInIcon, WhatsAppIcon } from "@/components/icons/social-icons";
 import AboutHero from "@/components/about/about-hero";
 import { getAllPosts } from "@/lib/blog-data";
 import AboutExperience from "@/components/about/about-experience";
@@ -167,14 +167,22 @@ export default function AboutPage() {
               <div className="relative flex flex-wrap gap-3 mb-12">
                 <a
                   href="mailto:azizi.maula@gmail.com"
-                  className="inline-flex items-center gap-2 bg-accent text-ink-inverse px-5 py-2.5 rounded-md text-body-sm font-medium hover:bg-accent-hover transition-colors duration-150"
+                  className="glass-pill-primary inline-flex items-center gap-2 bg-accent text-ink-inverse px-5 py-2.5 rounded-md text-body-sm font-medium hover:bg-accent-hover transition-colors duration-150"
                 >
                   <Mail size={15} /> Get in touch
                 </a>
                 <a
+                  href="https://wa.me/6287829718757?text=Hi%20Maula%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20chat."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="glass-pill-ghost inline-flex items-center gap-2 border border-black/10 dark:border-white/12 bg-white/60 dark:bg-white/[0.04] text-ink-primary dark:text-ink-inverse px-5 py-2.5 rounded-md text-body-sm font-medium hover:border-black/20 dark:hover:border-white/25 transition-colors duration-150"
+                >
+                  <WhatsAppIcon size={15} /> Chat on WhatsApp
+                </a>
+                <a
                   href="/CV%20Maula%20Azizi.pdf"
                   download="CV Maula Azizi.pdf"
-                  className="inline-flex items-center gap-2 border border-black/10 dark:border-white/12 bg-white/60 dark:bg-white/[0.04] text-ink-primary dark:text-ink-inverse px-5 py-2.5 rounded-md text-body-sm font-medium hover:border-black/20 dark:hover:border-white/25 transition-colors duration-150"
+                  className="glass-pill-ghost inline-flex items-center gap-2 border border-black/10 dark:border-white/12 bg-white/60 dark:bg-white/[0.04] text-ink-primary dark:text-ink-inverse px-5 py-2.5 rounded-md text-body-sm font-medium hover:border-black/20 dark:hover:border-white/25 transition-colors duration-150"
                 >
                   <Download size={15} /> Download CV
                 </a>
