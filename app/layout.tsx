@@ -1,29 +1,17 @@
 import type { Metadata } from "next";
-import { Inter, Newsreader, Geist_Mono, Playwrite_ID } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import Navbar from "@/components/navbar/navbar";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+const geist = Geist({
+  variable: "--font-geist",
   subsets: ["latin"],
-});
-
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  weight: ["300", "400", "500", "600"],
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
-});
-
-const playwriteID = Playwrite_ID({
-  variable: "--font-playwrite-id",
-  weight: "400",
 });
 
 const SITE_URL = "https://maulazizi.com";
@@ -84,7 +72,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${inter.variable} ${newsreader.variable} ${geistMono.variable} ${playwriteID.variable} h-full antialiased`}
+        className={`${geist.variable} ${geistMono.variable} h-full antialiased`}
         suppressHydrationWarning
       >
         <ThemeProvider>

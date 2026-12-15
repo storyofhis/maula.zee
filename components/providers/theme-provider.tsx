@@ -18,10 +18,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>("light");
 
   useEffect(() => {
-    const saved = localStorage.getItem("theme") as Theme | null;
-    const resolved = saved ?? "light";
-    setTheme(resolved);
-    document.documentElement.classList.toggle("dark", resolved === "dark");
+    // The blocking inline script in layout.tsx already resolved saved-preference
+    // vs. system-preference and applied the class before first paint; just mirror it.
+    setTheme(document.documentElement.classList.contains("dark") ? "dark" : "light");
   }, []);
 
   const toggleTheme = () => {

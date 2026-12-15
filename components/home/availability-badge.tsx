@@ -37,8 +37,8 @@ export function AvailabilityBadge() {
       <span
         className="inline-flex items-center gap-3.5 rounded-full
           px-6 py-3.5 md:px-7 md:py-4
-          bg-gradient-to-r from-accent-subtle/90 via-accent-subtle/50 to-transparent
-          dark:from-accent-dark/25 dark:via-accent-dark/10 dark:to-transparent
+          bg-gradient-to-r from-accent-subtle/90 via-accent-subtle/0
+          dark:from-accent-dark/25 dark:via-accent-dark/0
           backdrop-blur-sm"
       >
         {/* Pulsing dot */}
