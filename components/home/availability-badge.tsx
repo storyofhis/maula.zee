@@ -27,7 +27,7 @@ export function AvailabilityBadge() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, ease: "easeOut" }}
       className="inline-flex rounded-full mb-8 p-1.5 sm:p-2
-        bg-accent/10 dark:bg-accent-dark/15
+        bg-bg-secondary/40 dark:bg-bg-dark-muted/40
         border border-accent/30 dark:border-accent-dark/25
         backdrop-blur-md
         shadow-[0_0_24px_rgba(91,91,214,0.15)] dark:shadow-[0_0_24px_rgba(128,128,240,0.1)]
@@ -37,8 +37,8 @@ export function AvailabilityBadge() {
       <span
         className="inline-flex items-center gap-3.5 rounded-full
           px-6 py-3.5 md:px-7 md:py-4
-          bg-gradient-to-r from-accent-subtle/90 via-accent-subtle/0
-          dark:from-accent-dark/25 dark:via-accent-dark/0
+          bg-gradient-to-r from-accent-subtle/90 via-accent-subtle/0 to-transparent
+          dark:from-accent-dark/25 dark:via-accent-dark/0 dark:to-transparent
           backdrop-blur-sm"
       >
         {/* Pulsing dot */}
@@ -49,7 +49,7 @@ export function AvailabilityBadge() {
 
         <span
           aria-live="polite"
-          className="text-base md:text-lg font-semibold tracking-tight text-ink-primary dark:text-ink-inverse leading-none select-none"
+          className="text-base md:text-lg font-normal tracking-tight text-ink-primary dark:text-ink-inverse leading-none select-none"
         >
           {copied ? "Email copied!" : "Currently looking for an opportunity"}
         </span>
