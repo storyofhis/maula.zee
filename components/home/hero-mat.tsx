@@ -1,9 +1,30 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { FileText, KeyRound, FolderOpen, File, SlidersHorizontal, type LucideIcon } from "lucide-react";
 import { useMotionEnv } from "@/lib/use-motion-env";
 
 const HELLO = "hello world!";
+
+type FlatTile = {
+  icon: LucideIcon;
+  label: string;
+  size: number;
+  glyphSize: number;
+  top: number;
+  left: number;
+  float: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
+  faint?: boolean;
+};
+
+/** Scattered flat icon tiles layered on top of the isometric mat. */
+const FLAT_TILES: FlatTile[] = [
+  { icon: FileText, label: "Document", size: 84, glyphSize: 28, top: -10, left: 330, float: 1 },
+  { icon: KeyRound, label: "Credentials", size: 64, glyphSize: 22, top: -20, left: 430, float: 4 },
+  { icon: FolderOpen, label: "Projects", size: 88, glyphSize: 28, top: 100, left: 345, float: 2 },
+  { icon: File, label: "Notes", size: 84, glyphSize: 26, top: 300, left: 310, float: 5 },
+  { icon: SlidersHorizontal, label: "Preferences", size: 56, glyphSize: 18, top: 230, left: 440, float: 7, faint: true },
+];
 
 /** Same dark beveled frame as the keycap row — not the glass-blur tile. */
 function GlassTile({
@@ -56,11 +77,26 @@ function GlassTileImg({
   );
 }
 
+/** Flat icon tile — same keycap chrome, lucide icon, independent CSS bob. */
+function FlatTileButton({ icon: Icon, label, size, glyphSize }: FlatTile) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      style={{ width: size, height: size }}
+      className="hero-mat-keycap rounded-2xl flex items-center justify-center text-black/70 dark:text-white/70 hover:text-black dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark"
+    >
+      <Icon size={glyphSize} strokeWidth={1.6} />
+    </button>
+  );
+}
+
 /**
  * The hero's isometric "cutting mat" scene: a tilted grid plane scattered
- * with floating liquid-glass tech tiles, a keycap row, and a typewriter
- * "hello world!" pill. Glass/grid colors invert for light mode via
- * Tailwind's `dark:` classes (pure CSS, so there's no post-hydration flash).
+ * with floating liquid-glass tech tiles, a keycap row, a typewriter
+ * "hello world!" pill, and a flat icon-tile layer on top. Glass/grid colors
+ * invert for light mode via Tailwind's `dark:` classes (pure CSS, so
+ * there's no post-hydration flash).
  */
 export default function HeroMat() {
   const env = useMotionEnv();
@@ -200,7 +236,20 @@ export default function HeroMat() {
           </div>
         </div>
 
-        {/* Layer 2: keycap row */}
+        {/* Layer 2: flat icon tiles (new) — scattered top-right, clear of the keycap/pill/panels */}
+        <div data-parallax="6" className="absolute inset-0 z-15 pointer-events-none">
+          {FLAT_TILES.map((tile) => (
+            <div
+              key={tile.label}
+              className={`absolute pointer-events-auto hero-float-${tile.float}${tile.faint ? " opacity-50" : ""}`}
+              style={{ top: tile.top, left: tile.left }}
+            >
+              <FlatTileButton {...tile} />
+            </div>
+          ))}
+        </div>
+
+        {/* Layer 3: keycap row */}
         <div data-parallax="7" className="absolute left-12 top-36 flex items-center gap-3 z-20">
           <button type="button" aria-label="Grid snap toggle" className="hero-mat-keycap w-12 h-12 rounded-md flex items-center justify-center text-black/70 hover:text-black dark:text-white/70 dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark">
             <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
@@ -222,7 +271,7 @@ export default function HeroMat() {
           </button>
         </div>
 
-        {/* Layer 3: "hello world!" pill */}
+        {/* Layer 4: "hello world!" pill */}
         <div data-parallax="9" className="absolute left-24 top-52 z-30">
           <button
             type="button"

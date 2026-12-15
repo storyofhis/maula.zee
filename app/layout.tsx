@@ -32,13 +32,11 @@ export const metadata: Metadata = {
     siteName: FULL_NAME,
     title: `${FULL_NAME} — Software Engineer & Researcher`,
     description: "Portfolio of software engineer and researcher Maula Azizi.",
-    images: ["/me.webp"],
   },
   twitter: {
     card: "summary_large_image",
     title: `${FULL_NAME} — Software Engineer & Researcher`,
     description: "Portfolio of software engineer and researcher Maula Azizi.",
-    images: ["/me.webp"],
   },
 };
 
