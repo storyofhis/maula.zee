@@ -1,13 +1,13 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Search, ChevronLeft, ChevronRight } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { ChevronLeft, ChevronRight, Newspaper } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { BorderBeam } from "border-beam";
 import { BlogCard } from "@/components/blog/blog-card";
 import type { BlogPost } from "@/lib/blog-data";
-import { useTheme } from "@/components/providers/theme-provider";
-import { useMotionEnv } from "@/lib/use-motion-env";
+import { GlassSearch, type GlassSearchLayer } from "@/components/liquid-glass/glass-search";
+import { GlassSelect } from "@/components/liquid-glass/glass-select";
 
 interface Props {
   posts: BlogPost[];
@@ -16,12 +16,9 @@ interface Props {
 const POSTS_PER_PAGE = 8;
 
 export function BlogSearch({ posts }: Props) {
-  const [search, setSearch] = useState("");
+  const router = useRouter();
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [currentPage, setCurrentPage] = useState(1);
-  const [focused, setFocused] = useState(false);
-  const { theme } = useTheme();
-  const env = useMotionEnv();
 
   const categories = useMemo(() => {
     const cats = new Set<string>();
@@ -29,20 +26,27 @@ export function BlogSearch({ posts }: Props) {
     return ["All", ...Array.from(cats).sort()];
   }, [posts]);
 
+  const searchLayers: GlassSearchLayer[] = useMemo(
+    () => [
+      {
+        value: "articles",
+        label: "Articles",
+        icon: <Newspaper size={16} />,
+        items: posts.map((post) => ({
+          value: post.slug,
+          label: post.title,
+          description: post.description,
+        })),
+      },
+    ],
+    [posts],
+  );
+
   const filteredPosts = useMemo(() => {
-    const query = search.trim().toLowerCase();
-    return posts.filter((post) => {
-      const matchesQuery =
-        !query ||
-        `${post.title} ${post.description} ${post.content} ${post.tags.join(" ")}`
-          .replace(/[#_*`>\-\n]/g, " ")
-          .toLowerCase()
-          .includes(query);
-      const matchesCategory =
-        selectedCategory === "All" || post.tags.includes(selectedCategory);
-      return matchesQuery && matchesCategory;
-    });
-  }, [search, posts, selectedCategory]);
+    return posts.filter(
+      (post) => selectedCategory === "All" || post.tags.includes(selectedCategory),
+    );
+  }, [posts, selectedCategory]);
 
   const totalPages = Math.ceil(filteredPosts.length / POSTS_PER_PAGE);
   const paginatedPosts = useMemo(() => {
@@ -53,59 +57,30 @@ export function BlogSearch({ posts }: Props) {
   return (
     <div className="w-full">
       {/* Search + filters */}
-      <div className="mb-10 space-y-4">
-        <div className="relative group max-w-sm">
-          <Search className="absolute z-10 left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-secondary dark:text-ink-tertiary group-focus-within:text-ink-primary dark:group-focus-within:text-ink-inverse transition-colors duration-150" />
-          {/* Beam only while typing; rotate presets don't honor reduced motion on their own. */}
-          <BorderBeam
-            size="line"
-            colorVariant="ocean"
-            staticColors
-            theme={theme}
-            strength={0.8}
-            active={focused && !!env && !env.endsWith(":reduced")}
-          >
-            <input
-              type="text"
-              aria-label="Search articles"
-              placeholder="Search articles..."
-              value={search}
-              onChange={(e) => {
-                setSearch(e.target.value);
-                setCurrentPage(1);
-              }}
-              onFocus={() => setFocused(true)}
-              onBlur={() => setFocused(false)}
-              className="w-full rounded-full border border-black/10 dark:border-white/12 bg-white/70 dark:bg-white/[0.035] backdrop-blur pl-9 pr-4 py-2 text-body-sm text-ink-primary dark:text-ink-inverse placeholder:text-ink-secondary dark:placeholder:text-ink-tertiary focus:outline-none focus:border-accent dark:focus:border-accent-dark focus:ring-2 focus:ring-accent/30 transition-colors duration-150"
-            />
-          </BorderBeam>
-        </div>
+      <div className="mb-10 flex flex-wrap items-center gap-3">
+        <GlassSearch
+          label="Search articles"
+          placeholder="Search articles..."
+          layers={searchLayers}
+          onAction={(item) => router.push(`/blog/${item.value}`)}
+          className="w-full max-w-sm"
+        />
 
-        <div className="flex flex-wrap gap-2">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => {
-                setSelectedCategory(cat);
-                setCurrentPage(1);
-              }}
-              aria-pressed={selectedCategory === cat}
-              className={`font-mono text-mono-sm px-3.5 min-h-11 inline-flex items-center rounded-full border transition-colors duration-150 ${
-                selectedCategory === cat
-                  ? "bg-accent text-ink-inverse border-accent"
-                  : "text-ink-secondary dark:text-ink-tertiary border-black/10 dark:border-white/12 bg-white/70 dark:bg-white/[0.035] backdrop-blur hover:text-ink-primary dark:hover:text-ink-inverse hover:border-black/20 dark:hover:border-white/25"
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
+        <GlassSelect
+          label={<span className="sr-only">Filter by category</span>}
+          options={categories.map((cat) => ({ value: cat, label: cat }))}
+          value={selectedCategory}
+          onValueChange={(next) => {
+            setSelectedCategory(next ?? "All");
+            setCurrentPage(1);
+          }}
+        />
       </div>
 
       {/* Posts grid */}
       <AnimatePresence mode="wait">
         <motion.div
-          key={selectedCategory + search + currentPage}
+          key={selectedCategory + currentPage}
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}

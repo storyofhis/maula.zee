@@ -6,6 +6,7 @@ import { Sun, Moon, Menu, X } from "lucide-react";
 import { useTheme } from "@/components/providers/theme-provider";
 import { ZiLogo } from "@/components/icons/zi-logo";
 import { useState } from "react";
+import { GlassLens } from "@/components/liquid-glass/glass-lens";
 
 const links = [
   { href: "/",         label: "Home"     },
@@ -18,6 +19,8 @@ export default function Navbar() {
   const pathname = usePathname();
   const { theme, toggleTheme } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
+  const isLinkActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+  const activeHref = links.find(({ href }) => isLinkActive(href))?.href ?? null;
 
   return (
     <header className="fixed top-4 inset-x-0 z-50 flex justify-center px-4">
@@ -31,21 +34,25 @@ export default function Navbar() {
           <ZiLogo size={20} />
         </Link>
 
-        {/* Desktop nav */}
-        <nav className="hidden sm:flex items-center gap-1">
+        {/* Desktop nav — real page links, carrying the liquid-glass travelling lens */}
+        <nav role="tablist" aria-label="Primary" data-glass-host className="hidden sm:flex items-center gap-1 relative isolate">
+          <GlassLens key={theme} value={activeHref} />
           {links.map(({ href, label }) => {
-            const isActive = href === "/" ? pathname === "/" : pathname.startsWith(href);
+            const isActive = href === activeHref;
             return (
               <Link
                 key={href}
                 href={href}
-                className={`px-3 py-1.5 rounded-xl text-body-sm transition-colors duration-150 ${
+                role="tab"
+                aria-selected={isActive}
+                className={`relative px-3 py-1.5 rounded-full text-body-sm transition-colors duration-150 ${
                   isActive
                     ? "text-accent dark:text-accent-dark"
                     : "text-ink-secondary dark:text-ink-tertiary hover:text-ink-primary dark:hover:text-ink-inverse"
                 }`}
               >
-                {label}
+                {isActive && <span data-glass-highlight className="absolute inset-0 rounded-full bg-bg-secondary dark:bg-bg-dark-muted" />}
+                <span className="relative z-20">{label}</span>
               </Link>
             );
           })}
