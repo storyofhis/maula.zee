@@ -5,6 +5,7 @@ import AboutHero from "@/components/about/about-hero";
 import { getAllPosts } from "@/lib/blog-data";
 import AboutExperience from "@/components/about/about-experience";
 import AboutValues from "@/components/about/about-values";
+import AboutTechStack from "@/components/about/about-tech-stack";
 import { GlassCard } from "@/components/atoms/glass-card";
 
 
@@ -97,6 +98,8 @@ export default function AboutPage() {
         <AboutHero />
 
         <AboutValues />
+
+        <AboutTechStack />
 
         {/* Notes / Retrospectives */}
         {/* {retrospectivePosts.length > 0 && (
