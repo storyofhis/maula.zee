@@ -7,6 +7,7 @@ import AboutExperience from "@/components/about/about-experience";
 import AboutValues from "@/components/about/about-values";
 import AboutTechStack from "@/components/about/about-tech-stack";
 import { GlassCard } from "@/components/atoms/glass-card";
+import { GlassButton } from "@/components/liquid-glass/glass-button";
 
 
 const educations = [
@@ -168,27 +169,23 @@ export default function AboutPage() {
               </h2>
 
               <div className="relative flex flex-wrap gap-3 mb-12">
-                <a
-                  href="mailto:azizi.maula@gmail.com"
-                  className="glass-pill-primary inline-flex items-center gap-2 bg-accent text-ink-inverse px-5 py-2.5 rounded-md text-body-sm font-medium hover:bg-accent-hover transition-colors duration-150"
-                >
-                  <Mail size={15} /> Get in touch
-                </a>
-                <a
-                  href="https://wa.me/6287829718757?text=Hi%20Maula%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20chat."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="glass-pill-ghost inline-flex items-center gap-2 border border-black/10 dark:border-white/12 bg-white/60 dark:bg-white/[0.04] text-ink-primary dark:text-ink-inverse px-5 py-2.5 rounded-md text-body-sm font-medium hover:border-black/20 dark:hover:border-white/25 transition-colors duration-150"
-                >
-                  <WhatsAppIcon size={15} /> Chat on WhatsApp
-                </a>
-                <a
-                  href="/CV%20Maula%20Azizi.pdf"
-                  download="CV Maula Azizi.pdf"
-                  className="glass-pill-ghost inline-flex items-center gap-2 border border-black/10 dark:border-white/12 bg-white/60 dark:bg-white/[0.04] text-ink-primary dark:text-ink-inverse px-5 py-2.5 rounded-md text-body-sm font-medium hover:border-black/20 dark:hover:border-white/25 transition-colors duration-150"
-                >
-                  <Download size={15} /> Download CV
-                </a>
+                <GlassButton material="tinted" className="bg-accent text-ink-inverse" icon={<Mail size={15} />} iconPosition="start" asChild>
+                  <a href="mailto:azizi.maula@gmail.com">Get in touch</a>
+                </GlassButton>
+                <GlassButton icon={<WhatsAppIcon size={15} />} iconPosition="start" asChild>
+                  <a
+                    href="https://wa.me/6287829718757?text=Hi%20Maula%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20chat."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Chat on WhatsApp
+                  </a>
+                </GlassButton>
+                <GlassButton icon={<Download size={15} />} iconPosition="start" asChild>
+                  <a href="/CV%20Maula%20Azizi.pdf" download="CV Maula Azizi.pdf">
+                    Download CV
+                  </a>
+                </GlassButton>
               </div>
 
               <div className="relative flex items-center gap-8">

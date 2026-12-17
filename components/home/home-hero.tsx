@@ -6,6 +6,7 @@ import { ArrowDown, Mail } from "lucide-react";
 import { AvailabilityBadge } from "@/components/home/availability-badge";
 import { GitHubIcon, LinkedInIcon } from "@/components/icons/social-icons";
 import HeroMat from "@/components/home/hero-mat";
+import { GlassButton } from "@/components/liquid-glass/glass-button";
 
 export default function HomeHero() {
   return (
@@ -30,21 +31,12 @@ export default function HomeHero() {
         </p>
 
         <div className="flex items-center gap-3 mb-8">
-          <Link
-            href="/projects"
-            className="glass-pill-ghost inline-flex items-center gap-2.5 border border-black/10 dark:border-white/12 bg-white/60 dark:bg-white/[0.04] text-ink-primary dark:text-ink-inverse pl-4 pr-2 py-2 rounded-xl text-body-sm font-medium hover:border-black/20 dark:hover:border-white/25 transition-colors duration-150 group"
-          >
-            What I&apos;ve Shipped
-            <span className="inline-flex items-center justify-center size-6 rounded-full bg-bg-secondary dark:bg-bg-dark-muted group-hover:bg-accent/15 dark:group-hover:bg-accent-dark/15 transition-colors duration-150">
-              <ArrowDown size={13} />
-            </span>
-          </Link>
-          <Link
-            href="/about"
-            className="glass-pill-ghost inline-flex items-center border border-black/10 dark:border-white/12 bg-white/60 dark:bg-white/[0.04] text-ink-primary dark:text-ink-inverse px-4 py-2 rounded-xl text-body-sm font-medium hover:border-black/20 dark:hover:border-white/25 transition-colors duration-150"
-          >
-            More about me
-          </Link>
+          <GlassButton icon={<ArrowDown size={13} />} iconPosition="end" asChild>
+            <Link href="/projects">What I&apos;ve Shipped</Link>
+          </GlassButton>
+          <GlassButton asChild>
+            <Link href="/about">More about me</Link>
+          </GlassButton>
         </div>
 
         <div className="flex items-center gap-4">
