@@ -19,11 +19,11 @@ type FlatTile = {
 
 /** Scattered flat icon tiles layered on top of the isometric mat. */
 const FLAT_TILES: FlatTile[] = [
-  { icon: FileText, label: "Document", size: 84, glyphSize: 28, top: -10, left: 330, float: 1 },
-  { icon: KeyRound, label: "Credentials", size: 64, glyphSize: 22, top: -20, left: 430, float: 4 },
-  { icon: FolderOpen, label: "Projects", size: 88, glyphSize: 28, top: 100, left: 345, float: 2 },
-  { icon: File, label: "Notes", size: 84, glyphSize: 26, top: 300, left: 310, float: 5 },
-  { icon: SlidersHorizontal, label: "Preferences", size: 56, glyphSize: 18, top: 230, left: 440, float: 7, faint: true },
+  { icon: FileText, label: "Document", size: 84, glyphSize: 28, top: -40, left: 308, float: 1 },
+  { icon: KeyRound, label: "Credentials", size: 64, glyphSize: 22, top: -55, left: 402, float: 4 },
+  { icon: FolderOpen, label: "Projects", size: 88, glyphSize: 28, top: 65, left: 322, float: 2 },
+  { icon: File, label: "Notes", size: 84, glyphSize: 26, top: 250, left: 290, float: 5 },
+  { icon: SlidersHorizontal, label: "Preferences", size: 56, glyphSize: 18, top: 182, left: 410, float: 7, faint: true },
 ];
 
 /** Same dark beveled frame as the keycap row — not the glass-blur tile. */
@@ -151,7 +151,7 @@ export default function HeroMat() {
         const tx = currentX * depth;
         const ty = currentY * depth;
         if (layer.classList.contains("hero-iso-plane")) {
-          layer.style.transform = `translate3d(${tx}px, ${ty}px, 0) rotateX(58deg) rotateZ(-42deg)`;
+          layer.style.transform = `translate3d(${tx}px, ${ty}px, 0) rotateX(48deg) rotateZ(-42deg)`;
         } else {
           layer.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
         }
@@ -184,7 +184,7 @@ export default function HeroMat() {
     >
       <div
         ref={sceneRef}
-        className="relative w-[520px] h-[440px] scale-[0.62] sm:scale-[0.72] lg:scale-[0.78] origin-center"
+        className="relative w-[520px] h-[440px] scale-[0.52] sm:scale-[0.72] lg:scale-[0.78] origin-center"
       >
         {/* Layer 1: isometric mat + portal well */}
         <div className="hero-iso-stage absolute inset-0 pointer-events-none z-10">
