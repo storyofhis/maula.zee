@@ -195,14 +195,14 @@ export default function HeroMat() {
             {/* Grid + panel linework: a single currentColor driven by this
                 text-color pair, so every stroke/fill below inverts together
                 with zero JS and zero risk of a post-hydration flash. */}
-            <svg className="w-full h-full text-[#0A0A0A] dark:text-white" viewBox="0 0 960 720" fill="none" aria-hidden="true">
+            <svg className="w-full h-full text-[#0A0A0A] dark:text-white" viewBox="0 0 960 720" preserveAspectRatio="none" fill="none" aria-hidden="true">
               <defs>
                 <pattern id="hero-grid-minor" width="24" height="24" patternUnits="userSpaceOnUse">
-                  <path d="M 24 0 L 0 0 0 24" fill="none" stroke="currentColor" strokeOpacity="0.045" strokeWidth="0.75" />
+                  <path d="M 24 0 L 0 0 0 24" fill="none" stroke="currentColor" strokeOpacity="0.09" strokeWidth="0.75" />
                 </pattern>
                 <pattern id="hero-grid-major" width="120" height="120" patternUnits="userSpaceOnUse">
                   <rect width="120" height="120" fill="url(#hero-grid-minor)" />
-                  <path d="M 120 0 L 0 0 0 120" fill="none" stroke="currentColor" strokeOpacity="0.11" strokeWidth="1" />
+                  <path d="M 120 0 L 0 0 0 120" fill="none" stroke="currentColor" strokeOpacity="0.18" strokeWidth="1" />
                 </pattern>
               </defs>
               <rect width="960" height="720" fill="url(#hero-grid-major)" />
