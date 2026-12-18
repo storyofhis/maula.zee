@@ -7,7 +7,7 @@ import { WatermarkName } from "@/components/ui/watermark-name";
 export default function Home() {
   return (
     <div className="min-h-[calc(100dvh-3.5rem)] flex flex-col">
-      <div className="relative max-w-[1120px] mx-auto px-6 w-full flex-1">
+      <div className="relative max-w-[1120px] mx-auto px-8 sm:px-6 w-full flex-1">
         <div className="relative z-10">
           <HomeHero />
         </div>

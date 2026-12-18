@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 
 export default function Loading() {
   return (
-    <div className="fixed inset-0 bg-white dark:bg-zinc-950 z-[100] flex items-center justify-center">
+    <div className="fixed inset-0 bg-white dark:bg-zinc-950 z-40 flex items-center justify-center">
       <div className="flex flex-col items-center gap-6">
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}

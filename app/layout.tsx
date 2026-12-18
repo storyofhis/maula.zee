@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Navbar from "@/components/navbar/navbar";
+import TabBar from "@/components/navbar/tab-bar";
 import { ThemeProvider } from "@/components/providers/theme-provider";
+import { PageTransition } from "@/components/providers/page-transition";
 import "./globals.css";
 
 const geist = Geist({
@@ -75,7 +77,10 @@ export default function RootLayout({
       >
         <ThemeProvider>
           <Navbar />
-          <main className="flex-1 pt-14">{children}</main>
+          <main className="flex-1 pt-14 pb-[calc(96px+env(safe-area-inset-bottom))] sm:pb-0">
+            <PageTransition>{children}</PageTransition>
+          </main>
+          <TabBar />
         </ThemeProvider>
       </body>
     </html>

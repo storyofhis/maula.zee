@@ -1,10 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { GlassButton } from "@/components/liquid-glass/glass-button";
 
 const EMAIL = "azizi.maula@gmail.com";
+const LABEL = "Currently looking for an opportunity";
+// Invisible character that only changes the string's identity, not how it reads or looks —
+// toggling it on an interval is what makes GlassSwap replay its letter-by-letter blur reveal.
+const ZERO_WIDTH = "​";
+const PULSE_INTERVAL_MS = 1500;
 
 function PulsingDot() {
   return (
@@ -17,6 +22,13 @@ function PulsingDot() {
 
 export function AvailabilityBadge() {
   const [copied, setCopied] = useState(false);
+  const [pulse, setPulse] = useState(false);
+
+  useEffect(() => {
+    if (copied) return;
+    const id = setInterval(() => setPulse((p) => !p), PULSE_INTERVAL_MS);
+    return () => clearInterval(id);
+  }, [copied]);
 
   async function handleClick() {
     try {
@@ -36,14 +48,14 @@ export function AvailabilityBadge() {
       className="mb-8"
     >
       <GlassButton
-        size="xl"
+        size="lg"
         tint={0.35}
         icon={<PulsingDot />}
         iconPosition="start"
         onClick={handleClick}
         aria-label={`Copy email address ${EMAIL}`}
       >
-        {copied ? "Email copied!" : "Currently looking for an opportunity"}
+        {copied ? "Email copied!" : LABEL + (pulse ? ZERO_WIDTH : "")}
       </GlassButton>
     </motion.div>
   );

@@ -636,11 +636,11 @@ body {
    .dark overrides swap in the near-black void + white specular version. */
 
 .hero-iso-stage {
-  perspective: 1400px;
+  perspective: 2200px;
 }
 
 .hero-iso-plane {
-  transform: rotateX(58deg) rotateZ(-42deg);
+  transform: rotateX(48deg) rotateZ(-42deg);
   transform-style: preserve-3d;
 }
 
