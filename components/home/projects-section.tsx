@@ -16,6 +16,8 @@ export interface Project {
   github?: string;
   slug?: string;
   challenge?: string;
+  image?: string;
+  image2?: string;
 }
 
 

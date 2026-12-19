@@ -20,7 +20,7 @@ export default function TabBar() {
   return (
     <nav
       aria-label="Primary"
-      className="sm:hidden fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] inset-x-4 z-50"
+      className="sm:hidden fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] inset-x-4 z-50 transform-gpu"
     >
       <div
         role="tablist"
