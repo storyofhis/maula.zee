@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { motion } from "framer-motion";
 import { GlassButton } from "@/components/liquid-glass/glass-button";
 
@@ -46,6 +46,8 @@ export function AvailabilityBadge() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, ease: "easeOut" }}
       className="mb-8"
+      // Softer, slower letter-blur reveal than the rest of the UI's glass controls (--glass-letter-time/-ease).
+      style={{ "--glass-letter-time": "0.7s", "--glass-letter-ease": "cubic-bezier(.16,1,.3,1)" } as CSSProperties}
     >
       <GlassButton
         size="lg"

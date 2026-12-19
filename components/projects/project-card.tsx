@@ -7,7 +7,7 @@ export function ProjectCard({ name, description, year, tags, slug, status, url }
   const caseStudyHref = slug ? `/projects/${slug}` : undefined;
 
   return (
-    <GlassCard className="flex flex-col h-full p-6">
+    <GlassCard className="flex flex-col h-full max-h-[300px] overflow-hidden p-6">
       <div className="relative flex items-center justify-between mb-5">
         <div>
           {status && (
@@ -42,7 +42,7 @@ export function ProjectCard({ name, description, year, tags, slug, status, url }
         )}
       </h2>
 
-      <p className="relative text-body-sm text-ink-secondary dark:text-ink-tertiary leading-relaxed flex-1 mb-6">
+      <p className="relative text-body-sm text-ink-secondary dark:text-ink-tertiary leading-relaxed line-clamp-2 flex-1 mb-6">
         {description}
       </p>
 

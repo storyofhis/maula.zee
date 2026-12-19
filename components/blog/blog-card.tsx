@@ -13,7 +13,7 @@ interface BlogCardProps {
 
 export function BlogCard({ title, description, date, readTime, tags, slug }: BlogCardProps) {
   return (
-    <GlassCard className="flex flex-col h-full p-6">
+    <GlassCard className="flex flex-col h-full max-h-[300px] overflow-hidden p-6">
       <div className="relative flex items-center justify-between gap-4 mb-4">
         <div className="flex flex-wrap items-center gap-2 font-mono text-mono-sm text-ink-secondary dark:text-ink-tertiary">
           <span>{date}</span>
