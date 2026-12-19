@@ -1,6 +1,6 @@
 ---
 title: "Presently"
-tagline: "A reminder app that nudges you through daily activities in a voice you actually want to hear."
+tagline: "A daily-activity reminder app for people who tune out generic notifications, delivered in a tone of voice they choose."
 tags: ["SwiftUI", "Swift", "Apple Foundation Model"]
 # year: "2026"
 # role: "Product Engineer"

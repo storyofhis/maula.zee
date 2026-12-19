@@ -35,21 +35,15 @@ const projects: Project[] = [
   // },
   {
     name: "CapyRun",
-    description: "Endless runner iOS game built for the Research Challenge. Features procedurally generated levels and Game Center integration.",
+    description: "A guided running app for beginners who keep putting off exercise, so they can finally reach their first 5K.",
     year: "2026",
     // status: "Archived",
-    tags: ["Swift", "SpriteKit", "Game Center"],
+    tags: ["SwiftUI", "Swift", "HealthKit"],
     // challenge: "Research Challenge",
     github: "https://github.com/storyofhis/caprince",
     slug: "capyrun",
-  },
-  {
-    name: "Presently",
-    description: "A reminder app that nudges you through daily activities. Notification copy is generated per activity and tone with Apple's on-device Foundation Model.",
-    year: "2026",
-    // status: "Archived",
-    tags: ["SwiftUI", "Swift", "Apple Foundation Model"],
-    slug: "presently",
+    image: "/images/project/AppleChallenge/second/design/home.png",
+    image2: "/images/project/AppleChallenge/second/design/workout-detail.png",
   },
   // {
   //   name: "PayRun",
@@ -62,13 +56,15 @@ const projects: Project[] = [
   // },
   {
     name: "Scouters",
-    description: "Apps for parents monitoring their children's activities. Features a dashboard for parents and a companion app for children.",
+    description: "A child-safety app for working parents, so kids can roam public spaces independently with real-time peace of mind.",
     year: "2026",
     // status: "Archived",
     // challenge: "Urban Living Experience",
     tags: ["Swift"],
     github: "https://github.com/storyofhis/challenge-4",
     slug: "scouters",
+    image: "/images/project/AppleChallenge/fourth/design/map-view.png",
+    image2: "/images/project/AppleChallenge/fourth/design/find-children.png",
   },
   {
     name: "SonAR",
@@ -79,6 +75,8 @@ const projects: Project[] = [
     tags: ["SwiftUI", "Swift", "ARKit", "RealityKit", "Vision", "CoreML"],
     github: "https://github.com/gabriellaawidd/SonAR-ECS",
     slug: "sonar",
+    image: "/images/project/AppleChallenge/fifth/design/home.png",
+    image2: "/images/project/AppleChallenge/fifth/design/bounce-the-sound.png",
   },
   {
     name: "Moobby",
@@ -88,6 +86,18 @@ const projects: Project[] = [
     tags: ["SwiftUI", "Swift", "MapKit", "CoreLocation", "WidgetKit", "App Intents"],
     url: "https://apps.apple.com/id/app/moobby/id6828776530?l=id",
     slug: "moobby",
+    image: "/images/project/Moobby/design/major-disruption.png",
+    image2: "/images/project/Moobby/design/alternative-transit.png",
+  },
+  {
+    name: "Presently",
+    description: "A daily-activity reminder app for people who tune out generic notifications, delivered in a tone of voice they choose.",
+    year: "2026",
+    // status: "Archived",
+    tags: ["SwiftUI", "Swift", "Apple Foundation Model"],
+    slug: "presently",
+    image: "/images/project/AppleChallenge/first/design/pick-activities.png",
+    image2: "/images/project/AppleChallenge/first/design/notification-style.png",
   },
 ];
 
@@ -114,7 +124,7 @@ export default function ProjectsPage() {
         </motion.div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div className="flex flex-col gap-6">
         {[...projects]
           .sort((a, b) => Number(b.status === "Live") - Number(a.status === "Live"))
           .map((project, i) => (
@@ -124,7 +134,7 @@ export default function ProjectsPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, ease: "easeOut", delay: 0.1 + i * 0.06 }}
           >
-            <ProjectCard {...project} />
+            <ProjectCard {...project} reverse={i % 2 === 1} />
           </motion.div>
         ))}
       </div>

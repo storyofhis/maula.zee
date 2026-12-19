@@ -1,6 +1,6 @@
 ---
 title: "CapyRun"
-tagline: "A beginner-friendly guided training app built in 4 weeks to help procrastinating joggers reach their first 5K."
+tagline: "A guided running app for beginners who keep putting off exercise, so they can finally reach their first 5K."
 tags: ["SwiftUI", "Swift"]
 # year: "2026"
 # role: "Product Engineer"
